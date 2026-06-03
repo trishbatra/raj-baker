@@ -1,0 +1,2553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raj Bakers & Confectioner — Pure Veg. Pure Bliss. | Tagore Garden, New Delhi</title>
+  <meta name="description" content="Raj Bakers & Confectioner — Premium 100% vegetarian bakery in Tagore Garden, New Delhi. Fresh pastries, cakes, breads, puddings, and more." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&family=Dancing+Script:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/splitting/dist/splitting.css" />
+  <link rel="stylesheet" href="https://unpkg.com/splitting/dist/splitting-cells.css" />
+
+  <style>
+    :root {
+      --espresso: #1B0E07;
+      --cocoa: #2C1810;
+      --mocha: #4A2C1A;
+      --caramel: #8B5E3C;
+      --toffee: #B8860B;
+      --gold: #D4A44C;
+      --honey: #E8C36A;
+      --cream: #FDF6EC;
+      --ivory: #FFFDF8;
+      --linen: #F5EDE0;
+      --frosting-pink: #F2A7BB;
+      --frosting-cream: #FFF3D6;
+      --frosting-white: #FFF9F0;
+
+      --cake-accent: #C2577A;
+      --pudding-accent: #7E5BAE;
+      --donut-accent: #C2577A;
+      --bread-accent: #8A7340;
+      --chinese-red: #C7393E;
+      --chinese-gold: #D4A44C;
+      --quick-accent: #B8860B;
+
+      --ff-display: 'Cormorant Garamond', Georgia, serif;
+      --ff-body: 'Outfit', system-ui, sans-serif;
+      --ff-script: 'Dancing Script', cursive;
+      --nav-h: 70px;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--espresso); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+    body {
+      font-family: var(--ff-body);
+      color: var(--cocoa);
+      background: var(--ivory);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 28px; }
+
+    /* ═══════ NAV ═══════ */
+    .nav {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+      height: var(--nav-h);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px; background: transparent;
+      transition: all 0.5s cubic-bezier(0.22,1,0.36,1);
+    }
+    .nav.solid {
+      background: rgba(27,14,7,0.95);
+      backdrop-filter: blur(20px) saturate(180%);
+      box-shadow: 0 1px 40px rgba(0,0,0,0.25);
+    }
+    .nav-brand {
+      text-decoration: none; font-family: var(--ff-display);
+      font-size: 1.35rem; font-weight: 700; color: #fff;
+      letter-spacing: 3px; text-transform: uppercase;
+    }
+    .nav-brand em { font-style: italic; color: var(--honey); font-weight: 400; letter-spacing: 1px; text-transform: none; font-size: 0.85em; margin-left: 4px; }
+    .nav-menu { display: flex; gap: 36px; list-style: none; }
+    .nav-menu a {
+      color: rgba(255,255,255,0.8); text-decoration: none;
+      font-size: 0.8rem; font-weight: 500; letter-spacing: 2.5px;
+      text-transform: uppercase; position: relative; transition: color 0.3s;
+    }
+    .nav-menu a::after {
+      content: ''; position: absolute; bottom: -4px; left: 50%; width: 0; height: 1.5px;
+      background: var(--honey); transition: all 0.3s; transform: translateX(-50%);
+    }
+    .nav-menu a:hover { color: #fff; }
+    .nav-menu a:hover::after { width: 100%; }
+
+    .burger { display: none; cursor: pointer; padding: 8px; z-index: 1001; }
+    .burger span { display: block; width: 24px; height: 1.5px; background: #fff; margin: 6px 0; transition: all 0.35s; border-radius: 1px; }
+    .burger.open span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+    .burger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .burger.open span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+    .drawer {
+      position: fixed; inset: 0; background: rgba(27,14,7,0.97);
+      backdrop-filter: blur(30px);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      z-index: 999;
+      clip-path: circle(0% at calc(100% - 40px) 36px);
+      transition: clip-path 0.6s cubic-bezier(0.22,1,0.36,1);
+      pointer-events: none;
+    }
+    .drawer.open { clip-path: circle(150% at calc(100% - 40px) 36px); pointer-events: all; }
+    .drawer a {
+      display: block; color: rgba(255,255,255,0.85); text-decoration: none;
+      font-family: var(--ff-display); font-size: 2rem; font-weight: 600;
+      padding: 18px 0; letter-spacing: 4px; text-transform: uppercase;
+      opacity: 0; transform: translateY(20px); transition: color 0.3s, opacity 0.4s, transform 0.4s;
+    }
+    .drawer a:hover { color: var(--honey); }
+    .drawer.open a { opacity: 1; transform: translateY(0); }
+    .drawer.open a:nth-child(1) { transition-delay: 0.15s; }
+    .drawer.open a:nth-child(2) { transition-delay: 0.25s; }
+    .drawer.open a:nth-child(3) { transition-delay: 0.35s; }
+    .drawer.open a:nth-child(4) { transition-delay: 0.45s; }
+
+    /* ═══════ HERO ═══════ */
+    .hero {
+      position: relative; width: 100%; height: 100vh; min-height: 700px;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      background: linear-gradient(160deg, #0F0906, #1B0E07 30%, #261610 60%, #1B0E07);
+    }
+    #hero-canvas { position: absolute; inset: 0; z-index: 1; }
+    #hero-canvas canvas { width: 100% !important; height: 100% !important; }
+
+    .hero-inner { position: relative; z-index: 2; text-align: center; padding: 0 20px; max-width: 820px; }
+    .hero-eyebrow {
+      font-family: var(--ff-body); font-size: 0.7rem; font-weight: 500;
+      letter-spacing: 6px; text-transform: uppercase;
+      color: var(--honey); opacity: 0; margin-bottom: 24px;
+      display: inline-block;
+      border: 1px solid rgba(232,195,106,0.2);
+      padding: 8px 24px; border-radius: 40px;
+    }
+
+    /* ── CAKE-STYLED TITLE ── */
+    .cake-title-wrap {
+      position: relative; display: inline-block;
+      margin-bottom: 4px;
+    }
+    .cake-title {
+      font-family: var(--ff-display);
+      font-size: clamp(3.5rem, 10vw, 8rem);
+      font-weight: 700; line-height: 1;
+      letter-spacing: 6px;
+      position: relative;
+      display: inline-block;
+    }
+    .cake-title .char {
+      display: inline-block; opacity: 0; transform: translateY(-60px);
+      color: #FFFDF8; /* Cream frosting top */
+      text-shadow:
+        0 2px 0 var(--frosting-pink),
+        0 4px 0 var(--gold),
+        0 6px 0 var(--caramel),
+        0 8px 0 var(--cocoa),
+        0 14px 20px rgba(0,0,0,0.6);
+    }
+
+    /* Frosting drips below title */
+    .frosting-drips {
+      position: relative;
+      width: 100%;
+      height: 32px;
+      margin-top: -6px;
+      opacity: 0;
+    }
+    .frosting-drips svg { width: 100%; height: 100%; overflow: visible; }
+
+    /* Cake tiers decoration below drips */
+    .cake-pedestal {
+      width: 240px; margin: 8px auto 0;
+      opacity: 0;
+    }
+    .cake-pedestal svg { width: 100%; height: auto; overflow: visible; }
+
+    .hero-amp {
+      font-family: var(--ff-display); font-style: italic; font-weight: 400;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      color: var(--honey); opacity: 0;
+      display: block; margin: 12px 0 4px;
+      letter-spacing: 4px;
+    }
+    .hero-tagline {
+      font-family: var(--ff-script);
+      font-size: clamp(1.3rem, 3.5vw, 2rem);
+      color: var(--honey); min-height: 1.5em; margin-bottom: 40px;
+    }
+    .hero-tagline .cursor {
+      display: inline-block; width: 2px; height: 0.9em;
+      background: var(--honey); margin-left: 3px;
+      animation: blink 0.7s step-end infinite; vertical-align: text-bottom;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .hero-cake {
+      position: absolute;
+      bottom: 110px;
+      left: 50%;
+      width: 70px;
+      height: 70px;
+      opacity: 0;
+      filter: drop-shadow(0 0 20px rgba(212,164,76,0.25));
+      z-index: 2;
+      transform: translate(-50%, 0);
+    }
+    .hero-cake svg { width: 100%; height: 100%; }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 25px;
+      left: 50%;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      opacity: 0;
+      transform: translate(-50%, 0);
+    }
+    .scroll-cue span { font-size: 0.6rem; letter-spacing: 4px; text-transform: uppercase; color: rgba(255,255,255,0.3); font-weight: 500; }
+    .scroll-cue .chevron { width: 18px; height: 18px; border-right: 1.5px solid rgba(232,195,106,0.4); border-bottom: 1.5px solid rgba(232,195,106,0.4); transform: rotate(45deg); }
+
+    /* ═══════ MARQUEE ═══════ */
+    .marquee {
+      background: var(--espresso); padding: 18px 0; overflow: hidden;
+      border-top: 1px solid rgba(212,164,76,0.08);
+      border-bottom: 1px solid rgba(212,164,76,0.08);
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeRun 32s linear infinite;
+      will-change: transform;
+    }
+    .marquee-track-rev {
+      display: flex;
+      width: max-content;
+      animation: marqueeRunRev 32s linear infinite;
+      will-change: transform;
+    }
+    .marquee-block { display: flex; align-items: center; flex-shrink: 0; }
+    .marquee-item {
+      font-family: var(--ff-display); font-size: 1rem; font-weight: 600;
+      color: var(--honey); letter-spacing: 3px; padding: 0 28px;
+      white-space: nowrap; text-transform: uppercase;
+    }
+    .marquee-sep { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); opacity: 0.35; flex-shrink: 0; }
+
+    @keyframes marqueeRun {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes marqueeRunRev {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+
+    /* Steam animation for Breads */
+    @keyframes riseSteam {
+      0% { transform: translateY(5px); opacity: 0; }
+      50% { opacity: 0.6; }
+      100% { transform: translateY(-20px); opacity: 0; }
+    }
+    .steam-line {
+      animation: riseSteam 2.5s infinite linear;
+      transform-origin: center bottom;
+    }
+    .steam-line:nth-child(2) {
+      animation-delay: 1.2s;
+    }
+
+    /* Initial hidden states for GSAP scroll animations to avoid FOUC */
+    body:not(.no-gsap) .menu-left-col,
+    body:not(.no-gsap) .illustration-box,
+    body:not(.no-gsap) .wok-wrap,
+    body:not(.no-gsap) .showcase-card {
+      opacity: 0;
+    }
+
+
+    /* ═══════ CATEGORY NAV (STICKY) ═══════ */
+    .category-nav {
+      position: sticky;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(253, 246, 236, 0.9);
+      backdrop-filter: blur(20px) saturate(180%);
+      z-index: 100;
+      border-bottom: 1px solid rgba(212, 164, 76, 0.12);
+      transition: top 0.4s, background-color 0.4s;
+    }
+    .category-nav-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      overflow-x: auto;
+      padding: 14px 20px;
+      scrollbar-width: none;
+    }
+    .category-nav-inner::-webkit-scrollbar { display: none; }
+    .cat-link {
+      font-family: var(--ff-body);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--caramel);
+      text-decoration: none;
+      padding: 6px 16px;
+      border-radius: 30px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: all 0.3s cubic-bezier(0.22,1,0.36,1);
+      letter-spacing: 1px;
+    }
+    .cat-link:hover {
+      color: var(--espresso);
+      background: rgba(212, 164, 76, 0.08);
+    }
+    .cat-link.active {
+      background: var(--gold);
+      color: var(--espresso);
+      box-shadow: 0 4px 15px rgba(212, 164, 76, 0.25);
+    }
+
+    /* ═══════ SECTION COMMON ═══════ */
+    .section {
+      position: relative;
+      padding: 100px 0;
+      overflow: hidden;
+      background-repeat: repeat;
+      background-size: 120px 120px;
+    }
+    .sec-header { text-align: center; margin-bottom: 40px; }
+    .sec-header.align-left { text-align: left; }
+    .sec-header.align-left .sec-line { margin: 18px 0 0 0; }
+    .sec-label {
+      font-family: var(--ff-body); font-size: 0.7rem; font-weight: 600;
+      letter-spacing: 5px; text-transform: uppercase;
+      display: inline-block; padding: 6px 20px;
+      border-radius: 30px; margin-bottom: 16px; opacity: 0;
+    }
+    .sec-title {
+      font-family: var(--ff-display);
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 700; letter-spacing: 2px; margin-bottom: 10px;
+    }
+    .sec-title .char { display: inline-block; opacity: 0; transform: translateY(30px); }
+    .sec-subtitle { font-family: var(--ff-script); font-size: 1.15rem; opacity: 0; }
+    .sec-line { width: 60px; height: 2px; margin: 18px auto 0; border-radius: 1px; opacity: 0; transform: scaleX(0); }
+
+    /* ═══════ MENU SPLIT COLUMN LAYOUT (ZIGZAG) ═══════ */
+    .menu-split-layout {
+      display: grid;
+      grid-template-areas: "list ill";
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 56px;
+      align-items: center;
+    }
+    .menu-left-col {
+      grid-area: list;
+      position: relative;
+      z-index: 2;
+    }
+    .menu-right-col {
+      grid-area: ill;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Reverse layout for alternating sections */
+    .menu-split-layout.reverse {
+      grid-template-areas: "ill list";
+      grid-template-columns: 0.95fr 1.05fr;
+    }
+
+    .illustration-box {
+      width: 100%;
+      max-width: 420px;
+      height: 420px;
+      position: relative;
+      opacity: 0; /* Animated in via GSAP ScrollTrigger */
+    }
+    .illustration-box svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 12px 40px rgba(0,0,0,0.15));
+    }
+
+    /* ═══════ MENU SHOWCASE (WITH IMAGES) ═══════ */
+    .menu-showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 14px;
+    }
+    .showcase-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      text-align: left;
+      transition: transform 0.4s cubic-bezier(0.22,1,0.36,1), box-shadow 0.4s ease;
+      cursor: default; opacity: 0;
+      overflow: hidden;
+    }
+    .showcase-card::before {
+      content: ''; position: absolute; inset: 0;
+      border-radius: 14px;
+      opacity: 0; transition: opacity 0.4s;
+    }
+    .showcase-card:hover { transform: translateY(-4px) scale(1.02); }
+    .showcase-card:hover::before { opacity: 1; }
+
+    .sc-img {
+      width: 50px;
+      height: 50px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+    .sc-info {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      position: relative;
+      z-index: 1;
+    }
+    .sc-name {
+      font-family: var(--ff-display);
+      font-size: 0.95rem; font-weight: 700;
+      line-height: 1.2;
+    }
+    .sc-price {
+      font-family: var(--ff-body);
+      font-weight: 600; font-size: 0.82rem;
+      background: none;
+      padding: 0;
+      align-self: flex-start;
+    }
+
+    /* ── Section-specific styles ── */
+
+    /* Repeating pattern base for all menu sections */
+    .pastries, .cakes, .puddings, .donuts, .breads, .chinese, .quick {
+      background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%238B5E3C' stroke-width='0.75' stroke-opacity='0.05'%3E%3Cpath d='M20 20 Q12 25 17 32 Q25 36 32 28 Q36 20 20 20 Z'/%3E%3Cpath d='M50 25 C46 21 38 21 38 29 C38 33 62 33 62 29 C62 21 54 21 50 25'/%3E%3Crect x='41' y='29' width='18' height='4'/%3E%3Cpath d='M80 80 L90 90 M82 82 L88 88'/%3E%3Cellipse cx='20' cy='80' rx='3' ry='8' transform='rotate(-30 20 80)'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* Pastries (Standard Layout) */
+    .pastries { background-color: #FBF4E9; background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%238B5E3C' stroke-width='0.75' stroke-opacity='0.05'%3E%3Cpath d='M20 20 Q12 25 17 32 Q25 36 32 28 Q36 20 20 20 Z'/%3E%3Cpath d='M50 25 C46 21 38 21 38 29 C38 33 62 33 62 29 C62 21 54 21 50 25'/%3E%3Crect x='41' y='29' width='18' height='4'/%3E%3Cpath d='M80 80 L90 90 M82 82 L88 88'/%3E%3Cellipse cx='20' cy='80' rx='3' ry='8' transform='rotate(-30 20 80)'/%3E%3C/g%3E%3C/svg%3E"), linear-gradient(180deg, #FBF4E9, #FFF0D6); }
+    .pastries .sec-label { background: rgba(139,94,60,0.06); color: var(--caramel); }
+    .pastries .sec-title { color: var(--mocha); }
+    .pastries .sec-subtitle { color: var(--caramel); }
+    .pastries .sec-line { background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+    .pastries .showcase-card {
+      background: linear-gradient(145deg, rgba(255,255,255,0.75), rgba(253,246,236,0.6));
+      border: 1px solid rgba(212,164,76,0.12);
+      box-shadow: 0 4px 20px rgba(139,94,60,0.05);
+      backdrop-filter: blur(8px);
+    }
+    .pastries .showcase-card::before { background: linear-gradient(145deg, rgba(212,164,76,0.06), rgba(232,195,106,0.08)); }
+    .pastries .showcase-card:hover { box-shadow: 0 16px 40px rgba(139,94,60,0.1); }
+    .pastries .sc-name { color: var(--mocha); }
+    .pastries .sc-price { color: var(--caramel); }
+
+    .sprinkle { position: absolute; border-radius: 2px; top: -20px; opacity: 0; z-index: 0; pointer-events: none; }
+
+    /* Cakes (Reverse Layout) */
+    .cakes { background-color: #FFF0F2; background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C2577A' stroke-width='0.75' stroke-opacity='0.05'%3E%3Cpath d='M20 20 Q12 25 17 32 Q25 36 32 28 Q36 20 20 20 Z'/%3E%3Cpath d='M50 25 C46 21 38 21 38 29 C38 33 62 33 62 29 C62 21 54 21 50 25'/%3E%3Crect x='41' y='29' width='18' height='4'/%3E%3Cpath d='M80 80 L90 90 M82 82 L88 88'/%3E%3Cellipse cx='20' cy='80' rx='3' ry='8' transform='rotate(-30 20 80)'/%3E%3C/g%3E%3C/svg%3E"), linear-gradient(180deg, #FFF0F2, #FFE4E7); }
+    .cakes .sec-label { background: rgba(194,87,122,0.06); color: var(--cake-accent); }
+    .cakes .sec-title { color: #7A2048; }
+    .cakes .sec-subtitle { color: var(--cake-accent); }
+    .cakes .sec-line { background: linear-gradient(90deg, transparent, var(--cake-accent), transparent); }
+    .cakes .showcase-card {
+      background: linear-gradient(145deg, rgba(255,255,255,0.75), rgba(253,240,244,0.6));
+      border: 1px solid rgba(194,87,122,0.12);
+      box-shadow: 0 4px 20px rgba(122,32,72,0.05);
+      backdrop-filter: blur(8px);
+    }
+    .cakes .showcase-card::before { background: linear-gradient(145deg, rgba(194,87,122,0.06), rgba(245,160,194,0.08)); }
+    .cakes .showcase-card:hover { box-shadow: 0 16px 40px rgba(122,32,72,0.1); }
+    .cakes .sc-name { color: #7A2048; }
+    .cakes .sc-price { color: var(--cake-accent); }
+
+    /* Puddings (Standard Layout) */
+    .puddings { background-color: #F5F0FA; background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%237E5BAE' stroke-width='0.75' stroke-opacity='0.05'%3E%3Cpath d='M20 20 Q12 25 17 32 Q25 36 32 28 Q36 20 20 20 Z'/%3E%3Cpath d='M50 25 C46 21 38 21 38 29 C38 33 62 33 62 29 C62 21 54 21 50 25'/%3E%3Crect x='41' y='29' width='18' height='4'/%3E%3Cpath d='M80 80 L90 90 M82 82 L88 88'/%3E%3Cellipse cx='20' cy='80' rx='3' ry='8' transform='rotate(-30 20 80)'/%3E%3C/g%3E%3C/svg%3E"), linear-gradient(180deg, #F5F0FA, #EDE4F7); }
+    .puddings .sec-label { background: rgba(126,91,174,0.06); color: var(--pudding-accent); }
+    .puddings .sec-title { color: #4A3270; }
+    .puddings .sec-subtitle { color: var(--pudding-accent); }
+    .puddings .sec-line { background: linear-gradient(90deg, transparent, var(--pudding-accent), transparent); }
+    .puddings .showcase-card {
+      background: linear-gradient(145deg, rgba(255,255,255,0.7), rgba(245,240,250,0.5));
+      border: 1px solid rgba(126,91,174,0.1);
+      box-shadow: 0 4px 20px rgba(74,50,112,0.04);
+      backdrop-filter: blur(8px);
+    }
+    .puddings .showcase-card::before { background: linear-gradient(145deg, rgba(126,91,174,0.05), rgba(196,168,255,0.08)); }
+    .puddings .showcase-card:hover { box-shadow: 0 16px 40px rgba(74,50,112,0.08); }
+    .puddings .sc-name { color: #4A3270; }
+    .puddings .sc-price { color: var(--pudding-accent); }
+
+    /* Donuts (Reverse Layout) */
+    .donuts { background-color: #FDF0F4; background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C2577A' stroke-width='0.75' stroke-opacity='0.05'%3E%3Cpath d='M20 20 Q12 25 17 32 Q25 36 32 28 Q36 20 20 20 Z'/%3E%3Cpath d='M50 25 C46 21 38 21 38 29 C38 33 62 33 62 29 C62 21 54 21 50 25'/%3E%3Crect x='41' y='29' width='18' height='4'/%3E%3Cpath d='M80 80 L90 90 M82 82 L88 88'/%3E%3Cellipse cx='20' cy='80' rx='3' ry='8' transform='rotate(-30 20 80)'/%3E%3C/g%3E%3C/svg%3E"), linear-gradient(180deg, #FDF0F4, #FFE4EE); }
+    .donuts .sec-label { background: rgba(194,87,122,0.06); color: var(--donut-accent); }
+    .donuts .sec-title { color: #7A2048; }
+    .donuts .sec-subtitle { color: var(--donut-accent); }
+    .donuts .sec-line { background: linear-gradient(90deg, transparent, var(--donut-accent), transparent); }
+    .donuts .showcase-card {
+      background: linear-gradient(145deg, rgba(255,255,255,0.7), rgba(253,240,244,0.5));
+      border: 1px solid rgba(194,87,122,0.1);
+      box-shadow: 0 4px 20px rgba(122,32,72,0.04);
+      backdrop-filter: blur(8px);
+    }
+    .donuts .showcase-card::before { background: linear-gradient(145deg, rgba(194,87,122,0.05), rgba(245,160,194,0.08)); }
+    .donuts .showcase-card:hover { box-shadow: 0 16px 40px rgba(122,32,72,0.08); }
+    .donuts .sc-name { color: #7A2048; }
+    .donuts .sc-price { color: var(--donut-accent); }
+
+    /* Breads (Standard Layout) */
+    .breads { background-color: #F6F0E4; background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%238A7340' stroke-width='0.75' stroke-opacity='0.05'%3E%3Cpath d='M20 20 Q12 25 17 32 Q25 36 32 28 Q36 20 20 20 Z'/%3E%3Cpath d='M50 25 C46 21 38 21 38 29 C38 33 62 33 62 29 C62 21 54 21 50 25'/%3E%3Crect x='41' y='29' width='18' height='4'/%3E%3Cpath d='M80 80 L90 90 M82 82 L88 88'/%3E%3Cellipse cx='20' cy='80' rx='3' ry='8' transform='rotate(-30 20 80)'/%3E%3C/g%3E%3C/svg%3E"), linear-gradient(180deg, #F6F0E4, #EDE0CA); }
+    .breads .sec-label { background: rgba(138,115,64,0.06); color: var(--bread-accent); }
+    .breads .sec-title { color: #5C4222; }
+    .breads .sec-subtitle { color: var(--bread-accent); }
+    .breads .sec-line { background: linear-gradient(90deg, transparent, var(--bread-accent), transparent); }
+    .breads .showcase-card {
+      background: linear-gradient(145deg, rgba(255,255,255,0.6), rgba(246,240,228,0.5));
+      border: 1px solid rgba(138,115,64,0.1);
+      box-shadow: 0 4px 20px rgba(92,66,34,0.04);
+      backdrop-filter: blur(8px);
+    }
+    .breads .showcase-card::before { background: linear-gradient(145deg, rgba(138,115,64,0.05), rgba(201,173,120,0.08)); }
+    .breads .showcase-card:hover { box-shadow: 0 16px 40px rgba(92,66,34,0.08); }
+    .breads .sc-name { color: #5C4222; }
+    .breads .sc-price { color: var(--bread-accent); }
+
+    /* Chinese (Reverse Layout) */
+    .chinese {
+      background-color: #FBF2ED;
+      background-image: url("data:image/svg+xml,%3Csvg width='80' height='40' viewBox='0 0 80 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 40 Q20 30 40 40 T80 40 M0 20 Q20 10 40 20 T80 20' fill='none' stroke='%23C7393E' stroke-width='0.5' stroke-opacity='0.03'/%3E%3C/svg%3E"), linear-gradient(180deg, #FBF2ED, #F3E6E0);
+      padding: 120px 0; position: relative;
+    }
+    .chinese .sec-label { background: rgba(199,57,62,0.06); color: #C7393E; border: 1px solid rgba(199,57,62,0.1); }
+    .chinese .sec-title { color: #7A1F22; text-shadow: none; }
+    .chinese .sec-subtitle { color: #9E6B6D; }
+    .chinese .sec-line { background: linear-gradient(90deg, transparent, #C7393E, #D4A44C, #C7393E, transparent); }
+    .chinese .showcase-card {
+      background: linear-gradient(145deg, rgba(255,255,255,0.75), rgba(253,242,238,0.6));
+      border: 1px solid rgba(199,57,62,0.12);
+      box-shadow: 0 4px 20px rgba(122,31,34,0.04);
+      backdrop-filter: blur(8px);
+    }
+    .chinese .showcase-card::before { background: linear-gradient(145deg, rgba(199,57,62,0.04), rgba(212,164,76,0.04)); }
+    .chinese .showcase-card:hover { box-shadow: 0 16px 40px rgba(122,31,34,0.08); border-color: rgba(199,57,62,0.25); }
+    .chinese .sc-name { color: #7A1F22; }
+    .chinese .sc-price { color: #B87B2E; }
+
+    .lanterns { display: none; }
+    .wok-wrap { width: 360px; height: 270px; position: relative; opacity: 0; }
+    .steam { position: absolute; border-radius: 50%; background: rgba(255, 255, 255, 0.45); bottom: 50%; left: 50%; pointer-events: none; filter: blur(4px); }
+
+    /* Quick Bites (Standard Layout) */
+    .quick { background-color: #FFF9EC; background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%238B5E3C' stroke-width='0.75' stroke-opacity='0.05'%3E%3Cpath d='M20 20 Q12 25 17 32 Q25 36 32 28 Q36 20 20 20 Z'/%3E%3Cpath d='M50 25 C46 21 38 21 38 29 C38 33 62 33 62 29 C62 21 54 21 50 25'/%3E%3Crect x='41' y='29' width='18' height='4'/%3E%3Cpath d='M80 80 L90 90 M82 82 L88 88'/%3E%3Cellipse cx='20' cy='80' rx='3' ry='8' transform='rotate(-30 20 80)'/%3E%3C/g%3E%3C/svg%3E"), linear-gradient(180deg, #FFF9EC, #FFF3CD); }
+    .quick .sec-label { background: rgba(184,134,11,0.06); color: var(--quick-accent); }
+    .quick .sec-title { color: #6B4E00; }
+    .quick .sec-subtitle { color: var(--quick-accent); }
+    .quick .sec-line { background: linear-gradient(90deg, transparent, var(--quick-accent), transparent); }
+    .quick .showcase-card {
+      background: linear-gradient(145deg, rgba(255,255,255,0.7), rgba(253,243,218,0.6));
+      border: 1px solid rgba(184,134,11,0.12);
+      box-shadow: 0 4px 20px rgba(107,78,0,0.04);
+      backdrop-filter: blur(8px);
+    }
+    .quick .showcase-card::before { background: linear-gradient(145deg, rgba(184,134,11,0.05), rgba(240,192,64,0.08)); }
+    .quick .showcase-card:hover { box-shadow: 0 16px 40px rgba(107,78,0,0.08); }
+    .quick .sc-name { color: #6B4E00; }
+    .quick .sc-price { color: var(--quick-accent); }
+
+    /* ═══════ WHY US ═══════ */
+    .why-us { background-color: var(--linen); background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%238B5E3C' stroke-width='0.75' stroke-opacity='0.05'%3E%3Cpath d='M20 20 Q12 25 17 32 Q25 36 32 28 Q36 20 20 20 Z'/%3E%3Cpath d='M50 25 C46 21 38 21 38 29 C38 33 62 33 62 29 C62 21 54 21 50 25'/%3E%3Crect x='41' y='29' width='18' height='4'/%3E%3Cpath d='M80 80 L90 90 M82 82 L88 88'/%3E%3Cellipse cx='20' cy='80' rx='3' ry='8' transform='rotate(-30 20 80)'/%3E%3C/g%3E%3C/svg%3E"), linear-gradient(180deg, var(--linen), var(--cream)); padding: 110px 0; }
+    .why-us .sec-label { background: rgba(139,94,60,0.05); color: var(--caramel); }
+    .why-us .sec-title { color: var(--cocoa); }
+    .why-us .sec-line { background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+
+    .pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; max-width: 1000px; margin: 0 auto; }
+    .pillar {
+      text-align: center; padding: 44px 24px 36px; border-radius: 24px;
+      background: rgba(255,255,255,0.65); border: 1px solid rgba(212,164,76,0.1);
+      backdrop-filter: blur(12px);
+      transition: transform 0.5s cubic-bezier(0.22,1,0.36,1), box-shadow 0.5s ease;
+      opacity: 0; transform: scale(0.5) rotate(-10deg);
+    }
+    .pillar:hover { transform: translateY(-10px) !important; box-shadow: 0 24px 60px rgba(27,14,7,0.08); }
+    .pillar-icon {
+      width: 56px; height: 56px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 18px;
+      background: linear-gradient(135deg, var(--gold), var(--honey));
+      box-shadow: 0 6px 20px rgba(212,164,76,0.2);
+    }
+    .pillar-icon svg { width: 24px; height: 24px; fill: var(--espresso); }
+    .pillar h3 { font-family: var(--ff-display); font-size: 1.2rem; font-weight: 700; color: var(--cocoa); margin-bottom: 8px; }
+    .pillar p { font-size: 0.85rem; color: var(--caramel); line-height: 1.7; }
+
+    /* ═══════ VISIT ═══════ */
+    .visit {
+      background: linear-gradient(150deg, #130B06, #1B0E07, #241510);
+      padding: 110px 0; text-align: center; position: relative; overflow: hidden;
+    }
+    .visit::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 30% 60%, rgba(212,164,76,0.06) 0%, transparent 60%),
+                  radial-gradient(ellipse at 70% 40%, rgba(232,195,106,0.04) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .visit .sec-title { color: var(--honey); }
+    .visit .sec-title .char { display: inline-block; opacity: 0; transform: translateY(30px); }
+    .visit .sec-line { background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+    .visit-body { position: relative; z-index: 1; }
+    .visit-pin {
+      width: 64px; height: 64px; margin: 0 auto 24px; border-radius: 50%;
+      background: linear-gradient(135deg, rgba(212,164,76,0.1), rgba(212,164,76,0.05));
+      border: 1px solid rgba(212,164,76,0.15);
+      display: flex; align-items: center; justify-content: center; opacity: 0;
+    }
+    .visit-pin svg { width: 24px; height: 24px; fill: var(--honey); }
+    .visit-addr { color: rgba(255,253,248,0.75); font-size: 1.1rem; max-width: 440px; margin: 0 auto 12px; line-height: 1.8; }
+    .visit-addr strong { color: rgba(255,253,248,0.95); font-weight: 600; }
+    .visit-hours { color: var(--gold); font-size: 0.9rem; margin-bottom: 40px; font-weight: 500; letter-spacing: 1px; }
+    .visit-hours span { color: rgba(255,253,248,0.5); font-weight: 400; }
+    .btn-dir {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: linear-gradient(135deg, var(--gold), var(--honey));
+      color: var(--espresso); text-decoration: none;
+      padding: 16px 44px; border-radius: 60px;
+      font-family: var(--ff-body); font-weight: 600; font-size: 0.85rem;
+      letter-spacing: 2px; text-transform: uppercase;
+      box-shadow: 0 8px 30px rgba(212,164,76,0.25);
+      transition: transform 0.4s cubic-bezier(0.22,1,0.36,1), box-shadow 0.4s ease;
+    }
+    .btn-dir:hover { transform: translateY(-4px) scale(1.03); box-shadow: 0 16px 50px rgba(212,164,76,0.35); }
+    .btn-dir svg { width: 16px; height: 16px; fill: var(--espresso); }
+
+    /* ═══════ FOOTER ═══════ */
+    .footer {
+      background: var(--espresso); padding: 56px 24px 36px; text-align: center;
+      border-top: 1px solid rgba(212,164,76,0.08);
+    }
+    .footer-brand { font-family: var(--ff-display); font-size: 1.3rem; font-weight: 700; color: var(--honey); letter-spacing: 4px; text-transform: uppercase; margin-bottom: 4px; }
+    .footer-tag { font-family: var(--ff-script); color: rgba(255,253,248,0.35); font-size: 1rem; margin-bottom: 28px; }
+    .socials { display: flex; justify-content: center; gap: 14px; margin-bottom: 36px; }
+    .soc {
+      width: 42px; height: 42px; border-radius: 50%;
+      border: 1px solid rgba(212,164,76,0.12);
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none; transition: all 0.35s;
+    }
+    .soc svg { width: 16px; height: 16px; fill: var(--gold); transition: fill 0.3s; }
+    .soc:hover { border-color: var(--gold); background: rgba(212,164,76,0.08); transform: translateY(-3px); }
+    .soc:hover svg { fill: var(--honey); }
+    .footer-line { width: 80px; height: 1px; background: rgba(212,164,76,0.1); margin: 0 auto 20px; }
+    .footer-credit { color: rgba(255,253,248,0.25); font-size: 0.75rem; letter-spacing: 1px; }
+    .footer-credit a { color: var(--gold); text-decoration: none; }
+    .footer-credit a:hover { color: var(--honey); }
+
+    /* ═══════ WAVE DIVIDERS ═══════ */
+    .wave { width: 100%; line-height: 0; overflow: hidden; }
+    .wave svg { display: block; width: 100%; height: 50px; }
+
+    /* ═══════ SAFETY OVERRIDES FOR GSAP LOADING FAILURES (OFFLINE / BLOCKED CDN) ═══════ */
+    .no-gsap .hero-eyebrow,
+    .no-gsap .cake-title,
+    .no-gsap .cake-title .char,
+    .no-gsap .frosting-drips,
+    .no-gsap .cake-pedestal,
+    .no-gsap .hero-amp,
+    .no-gsap .hero-cake,
+    .no-gsap .scroll-cue,
+    .no-gsap .sec-label,
+    .no-gsap .sec-title,
+    .no-gsap .sec-title .char,
+    .no-gsap .sec-subtitle,
+    .no-gsap .sec-line,
+    .no-gsap .showcase-card,
+    .no-gsap .pillar,
+    .no-gsap .visit-pin,
+    .no-gsap .visit-addr,
+    .no-gsap .btn-dir,
+    .no-gsap .illustration-box,
+    .no-gsap .wok-wrap,
+    .no-gsap .menu-left-col {
+      opacity: 1 !important;
+      transform: none !important;
+      visibility: visible !important;
+    }
+    .no-gsap .sec-illustration {
+      opacity: 0.12 !important;
+      transform: none !important;
+    }
+
+    /* ═══════ RESPONSIVE ═══════ */
+    @media (max-width: 900px) {
+      .menu-split-layout, .menu-split-layout.reverse {
+        grid-template-areas: 
+          "ill"
+          "list";
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .menu-left-col {
+        width: 100%;
+      }
+      .menu-right-col {
+        max-width: 320px;
+        margin: 0 auto;
+      }
+      .pillars { grid-template-columns: 1fr 1fr; }
+      .menu-showcase-grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+      .category-nav { top: 0; }
+    }
+    @media (max-width: 768px) {
+      .nav-menu { display: none; }
+      .burger { display: block; }
+      .nav { padding: 0 24px; }
+      .section { padding: 72px 0; }
+      .wok-wrap { width: 240px; height: 180px; }
+      .pillars { grid-template-columns: 1fr 1fr; gap: 16px; }
+      .pillar { padding: 32px 18px 28px; }
+      .menu-showcase-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+      .showcase-card { padding: 10px; border-radius: 12px; }
+      .cake-pedestal { width: 180px; }
+    }
+    @media (max-width: 480px) {
+      .menu-showcase-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .showcase-card { padding: 8px; gap: 8px; }
+      .sc-img { width: 38px; height: 38px; border-radius: 8px; }
+      .sc-name { font-size: 0.85rem; }
+      .sc-price { font-size: 0.75rem; }
+      .pillars { gap: 10px; }
+      .pillar { padding: 24px 14px; border-radius: 16px; }
+      .pillar h3 { font-size: 1rem; }
+      .pillar p { font-size: 0.78rem; }
+      .btn-dir { padding: 14px 32px; font-size: 0.8rem; }
+      .cake-pedestal { width: 150px; }
+      .category-nav-inner { gap: 6px; padding: 10px; }
+      .cat-link { font-size: 0.72rem; padding: 4px 12px; }
+    }
+
+    /* ═══════ DETAIL MODAL ═══════ */
+    .modal-backdrop {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(44, 24, 16, 0.45);
+      backdrop-filter: blur(12px);
+      z-index: 2000;
+      display: none; /* Reset display to none when closed to prevent click issues */
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      padding: 20px;
+    }
+    .modal-backdrop.open {
+      display: flex; /* Activate display when open */
+      opacity: 1;
+    }
+    .modal-card {
+      background: #FFFDF9;
+      width: 100%;
+      max-width: 680px;
+      border-radius: 24px;
+      box-shadow: 0 30px 80px rgba(44, 24, 16, 0.25);
+      border: 1px solid rgba(212, 164, 76, 0.15);
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transform: scale(0.9);
+    }
+    .modal-backdrop.open .modal-card {
+      opacity: 1;
+      transform: scale(1);
+    }
+    /* Fallback styles if GSAP is not loaded */
+    .no-gsap .modal-backdrop {
+      transition: opacity 0.4s ease;
+    }
+    .no-gsap .modal-backdrop.open {
+      opacity: 1;
+    }
+    .no-gsap .modal-card {
+      transform: scale(0.9);
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s ease;
+    }
+    .no-gsap .modal-backdrop.open .modal-card {
+      transform: scale(1);
+      opacity: 1;
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px; right: 16px;
+      background: rgba(255,255,255,0.9);
+      border: 1px solid rgba(212, 164, 76, 0.15);
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      font-size: 1.5rem;
+      color: var(--espresso);
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: all 0.2s ease;
+      z-index: 10;
+    }
+    .modal-close:hover {
+      background: var(--honey);
+      color: #FFF;
+      border-color: var(--honey);
+      transform: rotate(90deg);
+    }
+    .modal-body {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 0;
+      min-height: 380px;
+    }
+    .modal-img-wrap {
+      width: 100%; height: 100%;
+      min-height: 250px;
+      position: relative;
+      overflow: hidden;
+    }
+    .modal-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .modal-content {
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .modal-badge {
+      align-self: flex-start;
+      background: rgba(76,175,80,0.08);
+      color: #2E5A44;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 30px;
+      margin-bottom: 12px;
+      border: 1px solid rgba(76,175,80,0.12);
+    }
+    .modal-title {
+      font-family: var(--ff-display);
+      font-size: 2rem;
+      color: var(--espresso);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+    .modal-price {
+      font-family: var(--ff-body);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--caramel);
+      margin-bottom: 20px;
+    }
+    .modal-desc {
+      font-family: var(--ff-body);
+      font-size: 0.92rem;
+      color: rgba(44, 24, 16, 0.7);
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+    .modal-meta {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 24px;
+      border-top: 1px solid rgba(212, 164, 76, 0.1);
+      border-bottom: 1px solid rgba(212, 164, 76, 0.1);
+      padding: 12px 0;
+    }
+    .meta-tag {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--espresso);
+      font-weight: 500;
+    }
+    .meta-tag svg {
+      vertical-align: middle;
+    }
+    .modal-order-hint {
+      font-size: 0.75rem;
+      color: rgba(44, 24, 16, 0.45);
+      font-style: italic;
+    }
+
+    .showcase-card {
+      cursor: pointer;
+    }
+
+    @media (max-width: 600px) {
+      .modal-body {
+        grid-template-columns: 1fr;
+      }
+      .modal-card {
+        max-height: 90vh;
+        overflow-y: auto;
+      }
+      .modal-img-wrap {
+        height: 220px;
+        min-height: auto;
+      }
+      .modal-content {
+        padding: 24px;
+      }
+      .modal-title {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+
+<body class="no-gsap">
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <a href="#" class="nav-brand">Raj Bakers <em>&amp; Confectioner</em></a>
+    <ul class="nav-menu">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#pastries">Menu</a></li>
+      <li><a href="#why">About</a></li>
+      <li><a href="#visit">Visit Us</a></li>
+    </ul>
+    <div class="burger" id="burger"><span></span><span></span><span></span></div>
+  </nav>
+
+  <div class="drawer" id="drawer">
+    <a href="#hero" class="dlink">Home</a>
+    <a href="#pastries" class="dlink">Menu</a>
+    <a href="#why" class="dlink">About</a>
+    <a href="#visit" class="dlink">Visit Us</a>
+  </div>
+
+  <!-- ═══════ HERO ═══════ -->
+  <section class="hero" id="hero">
+    <div id="hero-canvas"></div>
+    <div class="hero-inner">
+      <div class="hero-eyebrow" id="heroEyebrow">Est. Tagore Garden, New Delhi</div>
+
+      <!-- CAKE-STYLED TITLE -->
+      <div class="cake-title-wrap">
+        <h1 class="cake-title" data-splitting>RAJ BAKERS</h1>
+        <!-- Frosting drips SVG -->
+        <div class="frosting-drips" id="frostingDrips">
+          <svg viewBox="0 0 600 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="frostGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#F2C88C"/>
+                <stop offset="100%" stop-color="#E8A96A"/>
+              </linearGradient>
+            </defs>
+            <!-- Frosting bar -->
+            <rect x="0" y="0" width="600" height="6" rx="3" fill="url(#frostGrad)"/>
+            <!-- Drips of varying sizes -->
+            <path d="M45 6 Q45 6 44 10 Q42 18 45 22 Q48 18 46 10 Z" fill="#F2C88C"/>
+            <path d="M95 6 Q95 6 93 12 Q90 26 95 32 Q100 26 97 12 Z" fill="#E8A96A"/>
+            <path d="M160 6 Q160 6 158 10 Q156 20 160 24 Q164 20 162 10 Z" fill="#F2C88C"/>
+            <path d="M220 6 Q220 6 218 14 Q215 30 220 36 Q225 30 222 14 Z" fill="#D4A44C"/>
+            <path d="M290 6 Q290 6 288 10 Q286 18 290 22 Q294 18 292 10 Z" fill="#F2C88C"/>
+            <path d="M350 6 Q350 6 348 12 Q345 28 350 34 Q355 28 352 12 Z" fill="#E8A96A"/>
+            <path d="M410 6 Q410 6 408 10 Q406 16 410 20 Q414 16 412 10 Z" fill="#F2C88C"/>
+            <path d="M475 6 Q475 6 473 14 Q470 24 475 28 Q480 24 477 14 Z" fill="#D4A44C"/>
+            <path d="M530 6 Q530 6 528 10 Q526 22 530 26 Q534 22 532 10 Z" fill="#F2C88C"/>
+            <path d="M575 6 Q575 6 573 12 Q571 20 575 24 Q579 20 577 12 Z" fill="#E8A96A"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Cake pedestal decoration -->
+      <div class="cake-pedestal" id="cakePedestal">
+        <svg viewBox="0 0 300 80" xmlns="http://www.w3.org/2000/svg">
+          <!-- Cake stand top plate -->
+          <ellipse cx="150" cy="12" rx="120" ry="10" fill="rgba(212,164,76,0.15)" stroke="rgba(212,164,76,0.25)" stroke-width="1"/>
+          <!-- Stand pillar -->
+          <path d="M135 12 L140 50 L160 50 L165 12" fill="rgba(212,164,76,0.1)" stroke="rgba(212,164,76,0.15)" stroke-width="0.8"/>
+          <!-- Base -->
+          <ellipse cx="150" cy="52" rx="80" ry="8" fill="rgba(212,164,76,0.1)" stroke="rgba(212,164,76,0.2)" stroke-width="1"/>
+          <!-- Decorative dots on plate -->
+          <circle cx="60" cy="12" r="2" fill="rgba(232,195,106,0.2)"/>
+          <circle cx="90" cy="8" r="1.5" fill="rgba(232,195,106,0.15)"/>
+          <circle cx="120" cy="6" r="1.5" fill="rgba(232,195,106,0.15)"/>
+          <circle cx="180" cy="6" r="1.5" fill="rgba(232,195,106,0.15)"/>
+          <circle cx="210" cy="8" r="1.5" fill="rgba(232,195,106,0.15)"/>
+          <circle cx="240" cy="12" r="2" fill="rgba(232,195,106,0.2)"/>
+          <!-- Small cherry decorations -->
+          <circle cx="100" cy="9" r="3" fill="rgba(199,57,62,0.25)"/>
+          <circle cx="150" cy="5" r="3.5" fill="rgba(199,57,62,0.3)"/>
+          <circle cx="200" cy="9" r="3" fill="rgba(199,57,62,0.25)"/>
+        </svg>
+      </div>
+
+      <span class="hero-amp" id="heroAmp">&amp; Confectioner</span>
+      <p class="hero-tagline" id="heroTag"></p>
+
+      <!-- Decorative cake outside scroll cue to prevent overlap -->
+      <div class="hero-cake" id="heroCake">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="50" cy="82" rx="42" ry="5" fill="rgba(212,164,76,0.12)"/>
+          <rect x="18" y="56" width="64" height="24" rx="5" fill="#D4A44C"/>
+          <rect x="18" y="56" width="64" height="6" rx="3" fill="#E8C36A" opacity="0.4"/>
+          <rect x="25" y="40" width="50" height="19" rx="4" fill="#C2577A"/>
+          <rect x="25" y="40" width="50" height="5" rx="3" fill="#D4749A" opacity="0.35"/>
+          <rect x="33" y="27" width="34" height="16" rx="4" fill="#E8C36A"/>
+          <rect x="33" y="27" width="34" height="4" rx="2" fill="#F0D48A" opacity="0.4"/>
+          <path d="M35 27 Q37 22 39 27" fill="#F0D48A"/>
+          <path d="M47 27 Q49 20 51 27" fill="#F0D48A"/>
+          <path d="M59 27 Q61 23 63 27" fill="#F0D48A"/>
+          <path d="M27 40 Q29 35 31 40" fill="#D4749A"/>
+          <path d="M45 40 Q47 33 49 40" fill="#D4749A"/>
+          <path d="M63 40 Q65 36 67 40" fill="#D4749A"/>
+          <rect x="47" y="12" width="6" height="17" rx="2" fill="#C7393E"/>
+          <rect x="48.5" y="12" width="3" height="17" rx="1.5" fill="#E05560" opacity="0.4"/>
+          <ellipse cx="50" cy="8" rx="5" ry="6.5" fill="#E8C36A" opacity="0.85">
+            <animate attributeName="ry" values="6.5;4.5;6.5" dur="0.7s" repeatCount="indefinite"/>
+            <animate attributeName="rx" values="5;3.5;5" dur="0.9s" repeatCount="indefinite"/>
+          </ellipse>
+          <ellipse cx="50" cy="8" rx="2.5" ry="3.5" fill="#FFFDF8" opacity="0.7">
+            <animate attributeName="ry" values="3.5;2;3.5" dur="0.5s" repeatCount="indefinite"/>
+          </ellipse>
+          <circle cx="32" cy="52" r="2.5" fill="#C7393E" opacity="0.8"/>
+          <circle cx="68" cy="52" r="2.5" fill="#C7393E" opacity="0.8"/>
+          <circle cx="40" cy="68" r="3" fill="#FFFDF8" opacity="0.7"/>
+          <circle cx="60" cy="68" r="3" fill="#FFFDF8" opacity="0.7"/>
+          <circle cx="50" cy="68" r="3" fill="#FFFDF8" opacity="0.7"/>
+        </svg>
+      </div>
+
+      <div class="scroll-cue" id="scrollCue">
+        <span>Scroll Down</span>
+        <div class="chevron"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee">
+    <div class="marquee-track" id="mqTrack">
+      <div class="marquee-block">
+        <span class="marquee-item">Fresh Daily</span><div class="marquee-sep"></div>
+        <span class="marquee-item">100% Vegetarian</span><div class="marquee-sep"></div>
+        <span class="marquee-item">Absolutely No Egg</span><div class="marquee-sep"></div>
+        <span class="marquee-item">Baked with Love</span><div class="marquee-sep"></div>
+        <span class="marquee-item">Pure Bliss</span><div class="marquee-sep"></div>
+        <span class="marquee-item">Tagore Garden</span><div class="marquee-sep"></div>
+      </div>
+      <div class="marquee-block" aria-hidden="true">
+        <span class="marquee-item">Fresh Daily</span><div class="marquee-sep"></div>
+        <span class="marquee-item">100% Vegetarian</span><div class="marquee-sep"></div>
+        <span class="marquee-item">Absolutely No Egg</span><div class="marquee-sep"></div>
+        <span class="marquee-item">Baked with Love</span><div class="marquee-sep"></div>
+        <span class="marquee-item">Pure Bliss</span><div class="marquee-sep"></div>
+        <span class="marquee-item">Tagore Garden</span><div class="marquee-sep"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CATEGORY STICKY BAR -->
+  <div class="category-nav" id="categoryNav">
+    <div class="category-nav-inner">
+      <a href="#pastries" class="cat-link active">Pastries</a>
+      <a href="#cakes" class="cat-link">Cakes</a>
+      <a href="#puddings" class="cat-link">Puddings</a>
+      <a href="#donuts" class="cat-link">Cream Rolls</a>
+      <a href="#breads" class="cat-link">Breads</a>
+      <a href="#chinese" class="cat-link">Chinese</a>
+      <a href="#quick" class="cat-link">Quick Bites</a>
+    </div>
+  </div>
+
+  <!-- ═══════ PASTRIES (Standard: List Left, Illustration Right) ═══════ -->
+  <section class="section pastries" id="pastries">
+    <div class="container menu-split-layout">
+      <div class="menu-left-col">
+        <div class="sec-header align-left">
+          <div class="sec-label">Our Speciality</div>
+          <h2 class="sec-title" data-splitting>Pastries</h2>
+          <p class="sec-subtitle">Freshly baked, heavenly taste</p>
+          <div class="sec-line"></div>
+        </div>
+        <div class="menu-showcase-grid">
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1550617931-e17a7b70dce2?w=100&h=100&fit=crop&q=80" alt="Pineapple Pastry" />
+            <div class="sc-info"><div class="sc-name">Pineapple Pastry</div><div class="sc-price">₹30</div></div>
+          </div>
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1600431521340-491eca880813?w=100&h=100&fit=crop&q=80" alt="Jam Roll" />
+            <div class="sc-info"><div class="sc-name">Jam Roll</div><div class="sc-price">₹40</div></div>
+          </div>
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=100&h=100&fit=crop&q=80" alt="Swiss Roll" />
+            <div class="sc-info"><div class="sc-name">Swiss Roll</div><div class="sc-price">₹45</div></div>
+          </div>
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=100&h=100&fit=crop&q=80" alt="Blackforest Pastry" />
+            <div class="sc-info"><div class="sc-name">Blackforest Pastry</div><div class="sc-price">₹45</div></div>
+          </div>
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=100&h=100&fit=crop&q=80" alt="Butterscotch Pastry" />
+            <div class="sc-info"><div class="sc-name">Butterscotch Pastry</div><div class="sc-price">₹45</div></div>
+          </div>
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=100&h=100&fit=crop&q=80" alt="Oreo Pastry" />
+            <div class="sc-info"><div class="sc-name">Oreo Pastry</div><div class="sc-price">₹50</div></div>
+          </div>
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=100&h=100&fit=crop&q=80" alt="Choc-Chip Pastry" />
+            <div class="sc-info"><div class="sc-name">Choc-Chip Pastry</div><div class="sc-price">₹50</div></div>
+          </div>
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1511018556340-d16986a1c194?w=100&h=100&fit=crop&q=80" alt="Choco Light" />
+            <div class="sc-info"><div class="sc-name">Choco Light</div><div class="sc-price">₹50</div></div>
+          </div>
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1535254973040-607b474cb50d?w=100&h=100&fit=crop&q=80" alt="Kit-Kat Pastry" />
+            <div class="sc-info"><div class="sc-name">Kit-Kat Pastry</div><div class="sc-price">₹60</div></div>
+          </div>
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=100&h=100&fit=crop&q=80" alt="Truffle Pastry" />
+            <div class="sc-info"><div class="sc-name">Truffle Pastry</div><div class="sc-price">₹60</div></div>
+          </div>
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1616541823729-00fe0aacd32c?w=100&h=100&fit=crop&q=80" alt="Rainbow Pastry" />
+            <div class="sc-info"><div class="sc-name">Rainbow Pastry</div><div class="sc-price">₹60</div></div>
+          </div>
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1505253716362-afaea1d3d1af?w=100&h=100&fit=crop&q=80" alt="Rasmalai Pastry" />
+            <div class="sc-info"><div class="sc-name">Rasmalai Pastry</div><div class="sc-price">₹60</div></div>
+          </div>
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=100&h=100&fit=crop&q=80" alt="Fresh Fruit Pastry" />
+            <div class="sc-info"><div class="sc-name">Fresh Fruit Pastry</div><div class="sc-price">₹70</div></div>
+          </div>
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1607958996333-41aef7caefaa?w=100&h=100&fit=crop&q=80" alt="Blueberry Pastry" />
+            <div class="sc-info"><div class="sc-name">Blueberry Pastry</div><div class="sc-price">₹60</div></div>
+          </div>
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1616541823729-00fe0aacd32c?w=100&h=100&fit=crop&q=80" alt="Red Velvet Pastry" />
+            <div class="sc-info"><div class="sc-name">Red Velvet Pastry</div><div class="sc-price">₹60</div></div>
+          </div>
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1564355808539-22fda35bed7e?w=100&h=100&fit=crop&q=80" alt="Walnut Brownie" />
+            <div class="sc-info"><div class="sc-name">Walnut Brownie</div><div class="sc-price">₹65</div></div>
+          </div>
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=100&h=100&fit=crop&q=80" alt="Choco Lava Pastry" />
+            <div class="sc-info"><div class="sc-name">Choco Lava Pastry</div><div class="sc-price">₹50</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="menu-right-col">
+        <div class="illustration-box" id="pastryIllustration">
+          <svg viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="160" cy="220" rx="100" ry="25" fill="rgba(212,164,76,0.18)" />
+            <!-- Pastry layers (3D slice design) -->
+            <path d="M60 170 L160 195 L260 170 L260 190 L160 215 L60 190 Z" fill="#2C1810" />
+            <path d="M60 155 L160 180 L260 155 L260 170 L160 195 L60 170 Z" fill="#F2A7BB" />
+            <path d="M60 130 L160 155 L260 130 L260 155 L160 180 L60 155 Z" fill="#D4A44C" />
+            <path d="M60 115 L160 140 L260 115 L260 130 L160 155 L60 130 Z" fill="#FFF9F0" />
+            <path d="M60 130 Q70 140 80 133 Q90 145 100 135 L160 155 Q190 170 210 158 Q235 175 260 152" fill="none" stroke="#FFFDF8" stroke-width="4" stroke-linecap="round" />
+            <path d="M60 115 L160 140 L260 115 L160 100 Z" fill="#FFFDF8" />
+            <circle cx="160" cy="90" r="14" fill="#C7393E" />
+            <path d="M160 90 Q175 60 195 62" fill="none" stroke="#8B5E3C" stroke-width="2" stroke-linecap="round" class="cherry-stem" />
+            <ellipse cx="120" cy="118" rx="2" ry="4" fill="#2C1810" transform="rotate(30 120 118)" />
+            <ellipse cx="140" cy="122" rx="2" ry="4" fill="#C2577A" transform="rotate(-40 140 122)" />
+            <ellipse cx="180" cy="124" rx="2" ry="4" fill="#D4A44C" transform="rotate(15 180 124)" />
+            <ellipse cx="200" cy="116" rx="2" ry="4" fill="#2C1810" transform="rotate(-20 200 116)" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WAVE -->
+  <div class="wave"><svg viewBox="0 0 1200 50" preserveAspectRatio="none"><path d="M0 25Q300 0 600 25T1200 25V50H0Z" fill="#FFF0F2"/></svg></div>
+
+  <!-- ═══════ CAKES (Reverse: Illustration Left, List Right) ═══════ -->
+  <section class="section cakes" id="cakes">
+    <div class="container menu-split-layout reverse">
+      <div class="menu-left-col">
+        <div class="sec-header align-left">
+          <div class="sec-label">Celebrate with Joy</div>
+          <h2 class="sec-title" data-splitting>Premium Cakes</h2>
+          <p class="sec-subtitle">100% Eggless, beautiful designs, rich flavours</p>
+          <div class="sec-line"></div>
+        </div>
+        <div class="menu-showcase-grid">
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1550617931-e17a7b70dce2?w=100&h=100&fit=crop&q=80" alt="Pineapple Cake" />
+            <div class="sc-info"><div class="sc-name">Pineapple Cake (1/2 Kg)</div><div class="sc-price">₹350</div></div>
+          </div>
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1558401391-7899b4bd5bbf?w=100&h=100&fit=crop&q=80" alt="Butterscotch Cake" />
+            <div class="sc-info"><div class="sc-name">Butterscotch Cake (1/2 Kg)</div><div class="sc-price">₹400</div></div>
+          </div>
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=100&h=100&fit=crop&q=80" alt="Black Forest Cake" />
+            <div class="sc-info"><div class="sc-name">Black Forest Cake (1/2 Kg)</div><div class="sc-price">₹400</div></div>
+          </div>
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=100&h=100&fit=crop&q=80" alt="Chocolate Fudge Cake" />
+            <div class="sc-info"><div class="sc-name">Chocolate Fudge Cake (1/2 Kg)</div><div class="sc-price">₹450</div></div>
+          </div>
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=100&h=100&fit=crop&q=80" alt="Truffle Cake" />
+            <div class="sc-info"><div class="sc-name">Truffle Cake (1/2 Kg)</div><div class="sc-price">₹450</div></div>
+          </div>
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1535254973040-607b474cb50d?w=100&h=100&fit=crop&q=80" alt="Oreo Cake" />
+            <div class="sc-info"><div class="sc-name">Oreo Cake (1/2 Kg)</div><div class="sc-price">₹450</div></div>
+          </div>
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1616541823729-00fe0aacd32c?w=100&h=100&fit=crop&q=80" alt="Red Velvet Cake" />
+            <div class="sc-info"><div class="sc-name">Red Velvet Cake (1/2 Kg)</div><div class="sc-price">₹500</div></div>
+          </div>
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1602351447937-745cb720612f?w=100&h=100&fit=crop&q=80" alt="Kit-Kat Cake" />
+            <div class="sc-info"><div class="sc-name">Kit-Kat Cake (1/2 Kg)</div><div class="sc-price">₹500</div></div>
+          </div>
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=100&h=100&fit=crop&q=80" alt="Fresh Fruit Cake" />
+            <div class="sc-info"><div class="sc-name">Fresh Fruit Cake (1/2 Kg)</div><div class="sc-price">₹500</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="menu-right-col">
+        <div class="illustration-box" id="cakeIllustration">
+          <svg viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="160" cy="255" rx="110" ry="15" fill="rgba(212,164,76,0.18)" />
+            <path d="M125 240 L135 255 L185 255 L195 240 Z" fill="rgba(212,164,76,0.12)" stroke="rgba(212,164,76,0.25)" />
+            <ellipse cx="160" cy="238" rx="85" ry="10" fill="rgba(212,164,76,0.15)" stroke="rgba(212,164,76,0.3)" />
+            <path d="M90 170 Q160 185 230 170 L230 230 Q160 245 90 230 Z" fill="#D4A44C" />
+            <ellipse cx="160" cy="170" rx="70" ry="12" fill="#E8C36A" />
+            <path d="M90 172 Q105 185 120 176 Q135 190 150 178 Q170 195 190 176 Q210 185 230 172" fill="none" stroke="#FFF9F0" stroke-width="5" stroke-linecap="round" />
+            <path d="M110 110 Q160 122 210 110 L210 165 Q160 177 110 165 Z" fill="#C2577A" />
+            <ellipse cx="160" cy="110" rx="50" ry="8" fill="#D4749A" />
+            <path d="M110 112 Q125 125 140 116 Q155 128 170 118 Q190 126 210 112" fill="none" stroke="#FFFDF8" stroke-width="4" stroke-linecap="round" />
+            <ellipse cx="160" cy="104" rx="20" ry="5" fill="#FFFDF8" />
+            <circle cx="160" cy="98" r="8" fill="#C7393E" />
+            <rect x="156" y="60" width="8" height="30" rx="2" fill="#7E5BAE" />
+            <path id="cakeFlame" d="M160 38 C156 46 156 56 160 58 C164 56 164 46 160 38 Z" fill="#E8C36A" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WAVE -->
+  <div class="wave"><svg viewBox="0 0 1200 50" preserveAspectRatio="none"><path d="M0 25Q300 50 600 25T1200 25V50H0Z" fill="#F5F0FA"/></svg></div>
+
+  <!-- ═══════ PUDDINGS (Standard: List Left, Illustration Right) ═══════ -->
+  <section class="section puddings" id="puddings">
+    <div class="container menu-split-layout">
+      <div class="menu-left-col">
+        <div class="sec-header align-left">
+          <div class="sec-label">Chilled &amp; Creamy</div>
+          <h2 class="sec-title" data-splitting>Puddings</h2>
+          <p class="sec-subtitle">Silky smooth, melt-in-your-mouth</p>
+          <div class="sec-line"></div>
+        </div>
+        <div class="menu-showcase-grid">
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1579372786545-d24232daf58c?w=100&h=100&fit=crop&q=80" alt="Pineapple Pudding" />
+            <div class="sc-info"><div class="sc-name">Pineapple Pudding</div><div class="sc-price">₹30</div></div>
+          </div>
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1541795795328-f073b763494e?w=100&h=100&fit=crop&q=80" alt="Chocolate Pudding" />
+            <div class="sc-info"><div class="sc-name">Chocolate Pudding</div><div class="sc-price">₹60</div></div>
+          </div>
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=100&h=100&fit=crop&q=80" alt="Oreo Pudding" />
+            <div class="sc-info"><div class="sc-name">Oreo Pudding</div><div class="sc-price">₹60</div></div>
+          </div>
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1511018556340-d16986a1c194?w=100&h=100&fit=crop&q=80" alt="Kit-Kat Pudding" />
+            <div class="sc-info"><div class="sc-name">Kit-Kat Pudding</div><div class="sc-price">₹60</div></div>
+          </div>
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1607958996333-41aef7caefaa?w=100&h=100&fit=crop&q=80" alt="Red Velvet Pudding" />
+            <div class="sc-info"><div class="sc-name">Red Velvet Pudding</div><div class="sc-price">₹60</div></div>
+          </div>
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1564355808539-22fda35bed7e?w=100&h=100&fit=crop&q=80" alt="Brownie Pudding" />
+            <div class="sc-info"><div class="sc-name">Brownie Pudding</div><div class="sc-price">₹60</div></div>
+          </div>
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=100&h=100&fit=crop&q=80" alt="Fruit Pudding" />
+            <div class="sc-info"><div class="sc-name">Fruit Pudding</div><div class="sc-price">₹60</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="menu-right-col">
+        <div class="illustration-box" id="puddingIllustration">
+          <svg viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="160" cy="245" rx="100" ry="18" fill="rgba(126,91,174,0.15)" />
+            <ellipse cx="160" cy="235" rx="85" ry="15" fill="rgba(255,255,255,0.8)" stroke="rgba(126,91,174,0.18)" stroke-width="2" />
+            <g id="puddingBody">
+              <path d="M100 220 L115 130 Q160 115 205 130 L220 220 Q160 235 100 220 Z" fill="#E8C36A" />
+              <ellipse cx="160" cy="130" rx="45" ry="10" fill="#F0D48A" />
+              <path d="M115 130 Q160 115 205 130 C212 150 195 155 180 148 C165 160 150 145 135 155 C125 150 115 142 115 130 Z" fill="#8B5E3C" />
+              <path d="M140 150 Q143 175 147 172 Q150 148 152 147" fill="none" stroke="#8B5E3C" stroke-width="4" stroke-linecap="round" />
+              <path d="M175 146 Q178 178 181 176 Q184 148 185 145" fill="none" stroke="#8B5E3C" stroke-width="4" stroke-linecap="round" />
+              <circle cx="160" cy="112" r="10" fill="#C7393E" />
+              <path d="M160 112 Q172 90 188 94" fill="none" stroke="#8B5E3C" stroke-width="1.8" stroke-linecap="round" />
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wave"><svg viewBox="0 0 1200 50" preserveAspectRatio="none"><path d="M0 25Q300 50 600 25T1200 25V50H0Z" fill="#FDF0F4"/></svg></div>
+
+  <!-- ═══════ CREAM ROLLS & DONUTS (Reverse: Illustration Left, List Right) ═══════ -->
+  <section class="section donuts" id="donuts">
+    <div class="container menu-split-layout reverse">
+      <div class="menu-left-col">
+        <div class="sec-header align-left">
+          <div class="sec-label">Fluffy &amp; Creamy</div>
+          <h2 class="sec-title" data-splitting>Cream Rolls &amp; Donuts</h2>
+          <p class="sec-subtitle">Fluffy, creamy, irresistible</p>
+          <div class="sec-line"></div>
+        </div>
+        <div class="menu-showcase-grid">
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1600431521340-491eca880813?w=100&h=100&fit=crop&q=80" alt="Chocolate Cream Roll" />
+            <div class="sc-info"><div class="sc-name">Chocolate Cream Roll</div><div class="sc-price">₹20</div></div>
+          </div>
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=100&h=100&fit=crop&q=80" alt="Milky Donut" />
+            <div class="sc-info"><div class="sc-name">Milky Donut</div><div class="sc-price">₹50</div></div>
+          </div>
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1612240498936-65f5101365d2?w=100&h=100&fit=crop&q=80" alt="Chocolate Donut" />
+            <div class="sc-info"><div class="sc-name">Chocolate Donut</div><div class="sc-price">₹50</div></div>
+          </div>
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1600431521340-491eca880813?w=100&h=100&fit=crop&q=80" alt="Éclair" />
+            <div class="sc-info"><div class="sc-name">Éclair</div><div class="sc-price">₹60</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="menu-right-col">
+        <div class="illustration-box" id="donutsIllustration">
+          <svg viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="plateGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFFFFF" />
+                <stop offset="100%" stop-color="#EAE6DF" />
+              </linearGradient>
+              <linearGradient id="donutDough" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#E6B35A" />
+                <stop offset="100%" stop-color="#B8862B" />
+              </linearGradient>
+              <linearGradient id="donutGlaze" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F7AEC3" />
+                <stop offset="100%" stop-color="#E5789A" />
+              </linearGradient>
+              <linearGradient id="creamRollDough" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F2C777" />
+                <stop offset="100%" stop-color="#C2943A" />
+              </linearGradient>
+            </defs>
+            <!-- Plate -->
+            <ellipse cx="160" cy="235" rx="110" ry="25" fill="rgba(0,0,0,0.06)" />
+            <ellipse cx="160" cy="230" rx="100" ry="20" fill="url(#plateGrad)" stroke="#DFD9D0" stroke-width="2" />
+            <ellipse cx="160" cy="230" rx="80" ry="14" fill="none" stroke="#ECE8E2" stroke-width="1" />
+            
+            <!-- Cream Roll -->
+            <g id="illustrationCreamRoll">
+              <!-- Shadow -->
+              <ellipse cx="205" cy="225" rx="45" ry="12" fill="rgba(0,0,0,0.08)" />
+              <!-- Pastry segments (overlapping puff rings) -->
+              <path d="M150 160 C140 150 145 135 160 135 C175 135 180 150 170 160 Z" fill="url(#creamRollDough)" />
+              <path d="M165 172 C155 162 160 147 175 147 C190 147 195 162 185 172 Z" fill="url(#creamRollDough)" />
+              <path d="M180 184 C170 174 175 159 190 159 C205 159 210 174 200 184 Z" fill="url(#creamRollDough)" />
+              <path d="M195 196 C185 186 190 171 205 171 C220 171 225 186 215 196 Z" fill="url(#creamRollDough)" />
+              <path d="M210 208 C200 198 205 183 220 183 C235 183 240 198 230 208 Z" fill="url(#creamRollDough)" />
+              
+              <!-- Cream inside roll -->
+              <ellipse cx="152" cy="147" rx="14" ry="14" fill="#FFFFFF" />
+              <circle cx="146" cy="143" r="8" fill="#FFFDF2" />
+              <circle cx="156" cy="151" r="7" fill="#FFFFFF" />
+              <!-- Cherry piece on cream -->
+              <path d="M142 142 A 5 5 0 0 1 150 148 Z" fill="#C7393E" />
+              <!-- Strawberry syrup drizzle lines -->
+              <path d="M165 142 Q175 150 185 155" fill="none" stroke="#E5789A" stroke-width="2" stroke-linecap="round" />
+              <path d="M185 155 Q195 165 205 168" fill="none" stroke="#E5789A" stroke-width="2" stroke-linecap="round" />
+            </g>
+            
+            <!-- Donut -->
+            <g id="illustrationDonut">
+              <!-- Shadow -->
+              <ellipse cx="110" cy="225" rx="50" ry="15" fill="rgba(0,0,0,0.1)" />
+              <!-- Donut Dough -->
+              <circle cx="110" cy="170" r="48" fill="url(#donutDough)" />
+              <!-- Glaze -->
+              <circle cx="110" cy="170" r="42" fill="none" stroke="url(#donutGlaze)" stroke-width="22" stroke-linecap="round" />
+              <!-- Inner Hole -->
+              <circle cx="110" cy="170" r="18" fill="#FFFDF8" />
+              <!-- Inner Shadow for Hole -->
+              <ellipse cx="110" cy="180" rx="18" ry="4" fill="rgba(0,0,0,0.06)" />
+              
+              <!-- Sprinkles details -->
+              <g id="sprinkles">
+                <!-- White sprinkles -->
+                <rect x="105" y="135" width="8" height="3" rx="1.5" fill="#FFFDF8" transform="rotate(30 105 135)" />
+                <rect x="132" y="152" width="8" height="3" rx="1.5" fill="#FFFDF8" transform="rotate(-40 132 152)" />
+                <rect x="88" y="172" width="8" height="3" rx="1.5" fill="#FFFDF8" transform="rotate(15 88 172)" />
+                <rect x="122" y="195" width="8" height="3" rx="1.5" fill="#FFFDF8" transform="rotate(85 122 195)" />
+                <!-- Chocolate/Purple sprinkles -->
+                <rect x="120" y="138" width="8" height="3" rx="1.5" fill="#7E5BAE" transform="rotate(-15 120 138)" />
+                <rect x="94" y="150" width="8" height="3" rx="1.5" fill="#7E5BAE" transform="rotate(50 94 150)" />
+                <rect x="128" y="174" width="8" height="3" rx="1.5" fill="#7E5BAE" transform="rotate(-70 128 174)" />
+                <rect x="100" y="198" width="8" height="3" rx="1.5" fill="#7E5BAE" transform="rotate(20 100 198)" />
+                <!-- Green sprinkles -->
+                <rect x="82" y="160" width="8" height="3" rx="1.5" fill="#4CAF50" transform="rotate(-45 82 160)" />
+                <rect x="135" y="185" width="8" height="3" rx="1.5" fill="#4CAF50" transform="rotate(10 135 185)" />
+                <!-- Yellow/Gold sprinkles -->
+                <rect x="94" y="185" width="8" height="3" rx="1.5" fill="#DEAA20" transform="rotate(60 94 185)" />
+                <rect x="114" y="146" width="8" height="3" rx="1.5" fill="#DEAA20" transform="rotate(-25 114 146)" />
+              </g>
+              <!-- Glossy highlight path on glaze -->
+              <path d="M78 160 A32 32 0 0 1 125 132" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity="0.6" />
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wave"><svg viewBox="0 0 1200 50" preserveAspectRatio="none"><path d="M0 25Q300 0 600 25T1200 25V50H0Z" fill="#F6F0E4"/></svg></div>
+
+  <!-- ═══════ BREADS & BUNS (Standard: List Left, Illustration Right) ═══════ -->
+  <section class="section breads" id="breads">
+    <div class="container menu-split-layout">
+      <div class="menu-left-col">
+        <div class="sec-header align-left">
+          <div class="sec-label">Hearty &amp; Wholesome</div>
+          <h2 class="sec-title" data-splitting>Breads &amp; Buns</h2>
+          <p class="sec-subtitle">Freshly baked, golden goodness</p>
+          <div class="sec-line"></div>
+        </div>
+        <div class="menu-showcase-grid">
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1608897013039-887f21d8c804?w=100&h=100&fit=crop&q=80" alt="Sweet Bun" />
+            <div class="sc-info"><div class="sc-name">Sweet Bun</div><div class="sc-price">₹20</div></div>
+          </div>
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=100&h=100&fit=crop&q=80" alt="Kulcha (4 pcs)" />
+            <div class="sc-info"><div class="sc-name">Kulcha (4 pcs)</div><div class="sc-price">₹25</div></div>
+          </div>
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=100&h=100&fit=crop&q=80" alt="Masala Kulcha" />
+            <div class="sc-info"><div class="sc-name">Masala Kulcha</div><div class="sc-price">₹40</div></div>
+          </div>
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1626132647523-66f5bf380027?w=100&h=100&fit=crop&q=80" alt="Onion Kulcha" />
+            <div class="sc-info"><div class="sc-name">Onion Kulcha</div><div class="sc-price">₹40</div></div>
+          </div>
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1608897013039-887f21d8c804?w=100&h=100&fit=crop&q=80" alt="Pav Bun" style="filter: hue-rotate(15deg);"/>
+            <div class="sc-info"><div class="sc-name">Pav Bun</div><div class="sc-price">₹30</div></div>
+          </div>
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?w=100&h=100&fit=crop&q=80" alt="Burger Bun" />
+            <div class="sc-info"><div class="sc-name">Burger Bun (4 pcs)</div><div class="sc-price">₹30</div></div>
+          </div>
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=100&h=100&fit=crop&q=80" alt="Pizza Base 6-inch" />
+            <div class="sc-info"><div class="sc-name">Pizza Base 6"</div><div class="sc-price">₹25</div></div>
+          </div>
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1590947132387-155cc02f3212?w=100&h=100&fit=crop&q=80" alt="Pizza Base 8-inch" />
+            <div class="sc-info"><div class="sc-name">Pizza Base 8"</div><div class="sc-price">₹30</div></div>
+          </div>
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=100&h=100&fit=crop&q=80" alt="Thin Crust Pizza Base 6-inch" />
+            <div class="sc-info"><div class="sc-name">Thin Crust Pizza Base 6"</div><div class="sc-price">₹35</div></div>
+          </div>
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=100&h=100&fit=crop&q=80" alt="Thin Crust Pizza Base 8-inch" style="filter: brightness(0.95);"/>
+            <div class="sc-info"><div class="sc-name">Thin Crust Pizza Base 8"</div><div class="sc-price">₹40</div></div>
+          </div>
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=100&h=100&fit=crop&q=80" alt="Hot Dog Bun" />
+            <div class="sc-info"><div class="sc-name">Hot Dog Bun (4 pcs)</div><div class="sc-price">₹40</div></div>
+          </div>
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1573140247632-f8fd74997d5c?w=100&h=100&fit=crop&q=80" alt="Garlic Bread" />
+            <div class="sc-info"><div class="sc-name">Garlic Bread</div><div class="sc-price">₹50</div></div>
+          </div>
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=100&h=100&fit=crop&q=80" alt="Garlic Loaf" />
+            <div class="sc-info"><div class="sc-name">Garlic Loaf</div><div class="sc-price">₹60</div></div>
+          </div>
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1549931319-a545dcf3bc73?w=100&h=100&fit=crop&q=80" alt="Atta Oats Bread" />
+            <div class="sc-info"><div class="sc-name">Atta Oats Bread</div><div class="sc-price">₹50</div></div>
+          </div>
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1549931319-a545dcf3bc73?w=100&h=100&fit=crop&q=80" alt="Multi-Grain Bread" style="filter: contrast(1.1);"/>
+            <div class="sc-info"><div class="sc-name">Multi-Grain Bread</div><div class="sc-price">₹60</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="menu-right-col">
+        <div class="illustration-box" id="breadsIllustration">
+          <svg viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="boardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#C69C6D" />
+                <stop offset="100%" stop-color="#8C6239" />
+              </linearGradient>
+              <linearGradient id="crustGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#8A5A2B" />
+                <stop offset="100%" stop-color="#5C3A1A" />
+              </linearGradient>
+              <linearGradient id="crumbGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#FDF6E2" />
+                <stop offset="100%" stop-color="#EADCB9" />
+              </linearGradient>
+              <linearGradient id="bunGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#EAA63B" />
+                <stop offset="100%" stop-color="#A5671B" />
+              </linearGradient>
+            </defs>
+            <!-- Shadow -->
+            <ellipse cx="160" cy="255" rx="110" ry="18" fill="rgba(0,0,0,0.08)" />
+            <!-- Wooden Board -->
+            <polygon points="50,235 270,235 250,260 70,260" fill="url(#boardGrad)" stroke="#724B24" stroke-width="1.5" />
+            <polygon points="50,235 270,235 270,240 50,240" fill="#5C3A1A" />
+            
+            <!-- Wheat Stalks Background -->
+            <g id="wheatStalks" opacity="0.35">
+              <path d="M250 235 Q260 170 252 140" fill="none" stroke="#D4A44C" stroke-width="1.5" />
+              <ellipse cx="249" cy="148" rx="3" ry="5" fill="#D4A44C" transform="rotate(30 249 148)" />
+              <ellipse cx="256" cy="155" rx="3" ry="5" fill="#D4A44C" transform="rotate(-30 256 155)" />
+              <ellipse cx="249" cy="162" rx="3" ry="5" fill="#D4A44C" transform="rotate(30 249 162)" />
+              <ellipse cx="256" cy="169" rx="3" ry="5" fill="#D4A44C" transform="rotate(-30 256 169)" />
+            </g>
+            
+            <!-- Sliced Bread Loaf -->
+            <g id="breadLoaf">
+              <!-- Back Loaf -->
+              <path d="M70 140 C70 112 160 112 160 140 L160 215 C160 223 70 223 70 215 Z" fill="url(#crustGrad)" />
+              <path d="M73 143 C73 118 157 118 157 143 L157 212 C157 218 73 218 73 212 Z" fill="url(#crumbGrad)" />
+              <!-- Diagonal score marks on bread top -->
+              <path d="M90 120 Q100 115 110 122" fill="none" stroke="#5C3A1A" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M115 120 Q125 115 135 122" fill="none" stroke="#5C3A1A" stroke-width="2.5" stroke-linecap="round" />
+              
+              <!-- Front slice (sliding effect) -->
+              <g id="frontSlice">
+                <path d="M85 155 C85 130 170 130 170 155 L170 225 C170 231 85 231 85 225 Z" fill="url(#crustGrad)" />
+                <path d="M88 158 C88 135 167 135 167 158 L167 222 C167 227 88 227 88 222 Z" fill="#FFFDF5" />
+                <!-- Crumb bubbles -->
+                <circle cx="110" cy="170" r="1.5" fill="#EADCB9" />
+                <circle cx="130" cy="180" r="2.5" fill="#EADCB9" />
+                <circle cx="145" cy="172" r="2" fill="#EADCB9" />
+                <circle cx="105" cy="195" r="2.5" fill="#EADCB9" />
+                <circle cx="125" cy="205" r="1.5" fill="#EADCB9" />
+                <circle cx="150" cy="195" r="2.5" fill="#EADCB9" />
+              </g>
+            </g>
+            
+            <!-- Pav Bun -->
+            <g id="pavBun">
+              <!-- Shadow -->
+              <ellipse cx="205" cy="225" rx="35" ry="10" fill="rgba(0,0,0,0.12)" />
+              <!-- Fluffy bun body -->
+              <path d="M175 175 C175 152 235 152 235 175 L235 220 C235 226 175 226 175 220 Z" fill="url(#bunGrad)" />
+              <!-- Butter Melt Glaze on top -->
+              <path d="M190 170 Q205 160 220 170 Q215 182 205 178 Q195 185 190 170" fill="#F4D03F" opacity="0.85" />
+              <path d="M202 178 Q204 195 206 193 Q208 178 208 177" fill="none" stroke="#F4D03F" stroke-width="2.5" stroke-linecap="round" />
+            </g>
+            
+            <!-- Steam Lines -->
+            <g id="breadSteam">
+              <path d="M110 100 Q105 85 110 75 Q115 65 110 50" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" class="steam-line" />
+              <path d="M205 140 Q200 125 205 115 Q210 105 205 90" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" class="steam-line" />
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE 2 -->
+  <div class="marquee">
+    <div class="marquee-track-rev" id="mqTrack2">
+      <div class="marquee-block">
+        <span class="marquee-item">Fresh Daily</span><div class="marquee-sep"></div>
+        <span class="marquee-item">100% Vegetarian</span><div class="marquee-sep"></div>
+        <span class="marquee-item">Absolutely No Egg</span><div class="marquee-sep"></div>
+        <span class="marquee-item">Baked with Love</span><div class="marquee-sep"></div>
+        <span class="marquee-item">Pure Bliss</span><div class="marquee-sep"></div>
+        <span class="marquee-item">Tagore Garden</span><div class="marquee-sep"></div>
+      </div>
+      <div class="marquee-block" aria-hidden="true">
+        <span class="marquee-item">Fresh Daily</span><div class="marquee-sep"></div>
+        <span class="marquee-item">100% Vegetarian</span><div class="marquee-sep"></div>
+        <span class="marquee-item">Absolutely No Egg</span><div class="marquee-sep"></div>
+        <span class="marquee-item">Baked with Love</span><div class="marquee-sep"></div>
+        <span class="marquee-item">Pure Bliss</span><div class="marquee-sep"></div>
+        <span class="marquee-item">Tagore Garden</span><div class="marquee-sep"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════ CHINESE (Reverse: Illustration Left, List Right) ═══════ -->
+  <section class="section chinese" id="chinese">
+    <div class="container menu-split-layout reverse" style="position:relative;z-index:2;">
+      <div class="menu-left-col">
+        <div class="sec-header align-left">
+          <div class="sec-label">Sizzling Wok</div>
+          <h2 class="sec-title" data-splitting>Chinese</h2>
+          <p class="sec-subtitle">Indo-Chinese street-style flavours</p>
+          <div class="sec-line"></div>
+        </div>
+        <div class="menu-showcase-grid">
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1626132647523-66f5bf380027?w=100&h=100&fit=crop&q=80" alt="Chilli Potato" />
+            <div class="sc-info"><div class="sc-name">Chilli Potato</div><div class="sc-price">₹110</div></div>
+          </div>
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=100&h=100&fit=crop&q=80" alt="Honey Chilli Potato" />
+            <div class="sc-info"><div class="sc-name">Honey Chilli Potato</div><div class="sc-price">₹130</div></div>
+          </div>
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=100&h=100&fit=crop&q=80" alt="Chilli Paneer" />
+            <div class="sc-info"><div class="sc-name">Chilli Paneer (8 pcs)</div><div class="sc-price">₹150</div></div>
+          </div>
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=100&h=100&fit=crop&q=80" alt="Manchurian" />
+            <div class="sc-info"><div class="sc-name">Manchurian (8 pcs)</div><div class="sc-price">₹130</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="menu-right-col">
+        <div class="wok-wrap" id="wokWrap">
+          <svg viewBox="0 0 260 200" id="wokSvg">
+            <path d="M25 90 Q8 90 12 100 L35 104" stroke="#666" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <path d="M235 90 Q252 90 248 100 L225 104" stroke="#666" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <path d="M35 90 Q35 155 130 165 Q225 155 225 90" fill="#333" stroke="#444" stroke-width="1.5"/>
+            <path d="M39 92 Q39 150 130 160 Q221 150 221 92" fill="#252525"/>
+            <ellipse cx="130" cy="90" rx="97" ry="12" fill="#3A3A3A" stroke="#4A4A4A" stroke-width="1"/>
+            <ellipse cx="130" cy="90" rx="90" ry="9" fill="#2A2A2A"/>
+            <ellipse cx="130" cy="100" rx="55" ry="10" fill="var(--quick-accent)" opacity="0.35"/>
+            <path d="M90 95 Q110 85 130 98 Q150 110 170 95" stroke="var(--honey)" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.7" class="noodle"/>
+            <path d="M100 102 Q120 90 140 105 Q160 118 180 100" stroke="var(--gold)" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.6" class="noodle"/>
+            <path d="M85 98 Q105 88 125 100 Q145 112 165 98" stroke="#DEAA20" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.5" class="noodle"/>
+            <circle cx="110" cy="96" r="3.5" fill="#4CAF50" opacity="0.6"/>
+            <circle cx="145" cy="98" r="3" fill="var(--chinese-red)" opacity="0.6"/>
+            <circle cx="130" cy="94" r="3" fill="#FF9800" opacity="0.55"/>
+            <circle cx="158" cy="100" r="2.5" fill="#4CAF50" opacity="0.5"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wave"><svg viewBox="0 0 1200 50" preserveAspectRatio="none"><path d="M0 25Q300 50 600 25T1200 25V50H0Z" fill="#FFF9EC"/></svg></div>
+
+  <!-- ═══════ QUICK BITES (Standard: List Left, Illustration Right) ═══════ -->
+  <section class="section quick" id="quick">
+    <div class="container menu-split-layout">
+      <div class="menu-left-col">
+        <div class="sec-header align-left">
+          <div class="sec-label">Street-Style</div>
+          <h2 class="sec-title" data-splitting>Quick Bites</h2>
+          <p class="sec-subtitle">Crunchy, spicy, oh so tasty!</p>
+          <div class="sec-line"></div>
+        </div>
+        <div class="menu-showcase-grid">
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=100&h=100&fit=crop&q=80" alt="French Fries" />
+            <div class="sc-info"><div class="sc-name">French Fries</div><div class="sc-price">₹40</div></div>
+          </div>
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=100&h=100&fit=crop&q=80" alt="Masala Fries" />
+            <div class="sc-info"><div class="sc-name">Masala Fries</div><div class="sc-price">₹50</div></div>
+          </div>
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1576107232684-1279f390859f?w=100&h=100&fit=crop&q=80" alt="Peri-Peri Fries" />
+            <div class="sc-info"><div class="sc-name">Peri-Peri Fries</div><div class="sc-price">₹70</div></div>
+          </div>
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1585109649139-366815a0d713?w=100&h=100&fit=crop&q=80" alt="Cheesy Fries Baked" />
+            <div class="sc-info"><div class="sc-name">Cheesy Fries Baked</div><div class="sc-price">₹80</div></div>
+          </div>
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?w=100&h=100&fit=crop&q=80" alt="Nachos Corn Chat" />
+            <div class="sc-info"><div class="sc-name">Nachos Corn Chat</div><div class="sc-price">₹80</div></div>
+          </div>
+          <div class="showcase-card">
+            <img class="sc-img" src="https://images.unsplash.com/photo-1518047601542-79f18c655718?w=100&h=100&fit=crop&q=80" alt="Baked Nachos" />
+            <div class="sc-info"><div class="sc-name">Baked Nachos</div><div class="sc-price">₹100</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="menu-right-col">
+        <div class="illustration-box" id="quickIllustration">
+          <svg viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="platterGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#AE7D4D" />
+                <stop offset="100%" stop-color="#6F4E2E" />
+              </linearGradient>
+              <linearGradient id="pattyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#5D3A1A" />
+                <stop offset="100%" stop-color="#3D240E" />
+              </linearGradient>
+              <linearGradient id="cheeseGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#F9D423" />
+                <stop offset="100%" stop-color="#FF4E50" />
+              </linearGradient>
+              <linearGradient id="fryGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FCD057" />
+                <stop offset="100%" stop-color="#C98A19" />
+              </linearGradient>
+            </defs>
+            <!-- Shadow -->
+            <ellipse cx="160" cy="250" rx="115" ry="18" fill="rgba(0,0,0,0.12)" />
+            <!-- Wooden Platter -->
+            <ellipse cx="160" cy="242" rx="105" ry="16" fill="url(#platterGrad)" stroke="#4A321B" stroke-width="2" />
+            
+            <!-- Fry Box & Fries Group -->
+            <g id="fryContainer">
+              <!-- Shadow under fry box -->
+              <ellipse cx="105" cy="235" rx="35" ry="8" fill="rgba(0,0,0,0.15)" />
+              
+              <!-- Fries jumping inside box -->
+              <g id="frenchFries">
+                <rect x="82" y="110" width="7" height="65" rx="1.5" fill="url(#fryGrad)" transform="rotate(-15 82 110)" />
+                <rect x="92" y="100" width="7" height="75" rx="1.5" fill="url(#fryGrad)" transform="rotate(-8 92 100)" />
+                <rect x="102" y="90" width="7" height="85" rx="1.5" fill="url(#fryGrad)" />
+                <rect x="112" y="95" width="7" height="80" rx="1.5" fill="url(#fryGrad)" transform="rotate(6 112 95)" />
+                <rect x="122" y="105" width="7" height="70" rx="1.5" fill="url(#fryGrad)" transform="rotate(18 122 105)" />
+                <!-- Front layered fries for depth -->
+                <rect x="88" y="120" width="7" height="55" rx="1.5" fill="#FFE890" transform="rotate(-10 88 120)" />
+                <rect x="100" y="110" width="7" height="65" rx="1.5" fill="#FFE890" transform="rotate(2 100 110)" />
+                <rect x="114" y="115" width="7" height="60" rx="1.5" fill="#FFE890" transform="rotate(12 114 115)" />
+              </g>
+              
+              <!-- Container Bag (Retro striped cup) -->
+              <path d="M78 145 L88 230 C90 234 120 234 122 230 L132 145 Z" fill="#C7393E" />
+              <!-- White Stripes -->
+              <path d="M87 145 L94 231 L100 231 L95 145 Z" fill="#FFFDF8" />
+              <path d="M101 145 L104 231 L110 231 L109 145 Z" fill="#FFFDF8" />
+              <path d="M115 145 L114 231 L120 231 L123 145 Z" fill="#FFFDF8" />
+              
+              <!-- Yellow Badge on Cup -->
+              <circle cx="105" cy="190" r="12" fill="#E8C36A" />
+              <path d="M101 187 Q105 180 109 187" fill="none" stroke="#C7393E" stroke-width="1.8" stroke-linecap="round" />
+            </g>
+            
+            <!-- Burger -->
+            <g id="burgerBite">
+              <!-- Shadow under burger -->
+              <ellipse cx="205" cy="235" rx="42" ry="10" fill="rgba(0,0,0,0.18)" />
+              
+              <!-- Bottom Bun -->
+              <path d="M170 215 C170 228 240 228 240 215 Z" fill="#D4A44C" />
+              
+              <!-- Patty -->
+              <rect x="166" y="200" width="78" height="14" rx="4" fill="url(#pattyGrad)" />
+              <!-- Patty Texture Grill Marks -->
+              <line x1="180" y1="202" x2="183" y2="212" stroke="#25160A" stroke-width="2.5" stroke-linecap="round" />
+              <line x1="195" y1="202" x2="198" y2="212" stroke="#25160A" stroke-width="2.5" stroke-linecap="round" />
+              <line x1="210" y1="202" x2="213" y2="212" stroke="#25160A" stroke-width="2.5" stroke-linecap="round" />
+              <line x1="225" y1="202" x2="228" y2="212" stroke="#25160A" stroke-width="2.5" stroke-linecap="round" />
+              
+              <!-- Melting Cheese -->
+              <path d="M168 200 L242 200 L238 208 L220 200 L212 210 L195 200 L188 207 L174 200 Z" fill="url(#cheeseGrad)" />
+              
+              <!-- Tomato Slice -->
+              <rect x="172" y="193" width="66" height="7" rx="2.5" fill="#C7393E" />
+              
+              <!-- Lettuce Leaf (ruffled/wavy) -->
+              <path d="M166 193 Q175 186 185 193 Q195 186 205 193 Q215 186 225 193 Q235 186 244 193" fill="none" stroke="#4CAF50" stroke-width="5" stroke-linecap="round" />
+              
+              <!-- Top Bun -->
+              <path d="M168 190 C168 158 242 158 242 190 Z" fill="#D4A44C" />
+              
+              <!-- Sesame Seeds on Top Bun -->
+              <ellipse cx="190" cy="172" rx="1.5" ry="3" fill="#FFFDF8" transform="rotate(35 190 172)" />
+              <ellipse cx="205" cy="168" rx="1.5" ry="3" fill="#FFFDF8" transform="rotate(-25 205 168)" />
+              <ellipse cx="220" cy="174" rx="1.5" ry="3" fill="#FFFDF8" transform="rotate(15 220 174)" />
+              <ellipse cx="200" cy="178" rx="1.5" ry="3" fill="#FFFDF8" transform="rotate(-40 200 178)" />
+              <ellipse cx="182" cy="180" rx="1.5" ry="3" fill="#FFFDF8" transform="rotate(45 182 180)" />
+              <ellipse cx="225" cy="182" rx="1.5" ry="3" fill="#FFFDF8" transform="rotate(-15 225 182)" />
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ WHY US ═══════ -->
+  <section class="section why-us" id="why">
+    <div class="container">
+      <div class="sec-header">
+        <div class="sec-label">Our Promise</div>
+        <h2 class="sec-title" data-splitting>Why Choose Us</h2>
+        <p class="sec-subtitle" style="color:var(--caramel)">What makes Raj Bakers special</p>
+        <div class="sec-line"></div>
+      </div>
+      <div class="pillars">
+        <div class="pillar">
+          <div class="pillar-icon"><svg viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 21.34L2 17l3.5-1.67C7.5 10 12 6.5 17 5.5V2l7 5-7 5V8z"/></svg></div>
+          <h3>100% Vegetarian</h3>
+          <p>Every ingredient carefully sourced to meet strict vegetarian standards.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg></div>
+          <h3>Absolutely No Egg</h3>
+          <p>Recipes perfected to be fluffy and delicious — without a single egg.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon"><svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg></div>
+          <h3>Baked Fresh Daily</h3>
+          <p>From our ovens to your plate every morning — nothing stale, nothing stored.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
+          <h3>Made with Love</h3>
+          <p>Decades of passion in every recipe. We bake memories, not just food.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ VISIT ═══════ -->
+  <section class="visit" id="visit">
+    <div class="container visit-body">
+      <div class="sec-header">
+        <h2 class="sec-title" data-splitting>Visit Us</h2>
+        <div class="sec-line"></div>
+      </div>
+      <div class="visit-pin" id="visitPin">
+        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg>
+      </div>
+      <p class="visit-addr"><strong>Raj Bakers &amp; Confectioner</strong><br/>Shop 3 &amp; 4, AD-52, Mini Market,<br/>Tagore Garden, New Delhi</p>
+      <p class="visit-hours"><span>Open Daily · </span>8:00 AM — 10:00 PM</p>
+      <a href="https://www.google.com/maps/dir/?api=1&destination=AD-52+Mini+Market+Tagore+Garden+New+Delhi" target="_blank" rel="noopener" class="btn-dir">
+        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg>
+        Get Directions
+      </a>
+    </div>
+  </section>
+
+  <!-- ═══════ FOOTER ═══════ -->
+  <footer class="footer">
+    <div class="footer-brand">Raj Bakers</div>
+    <p class="footer-tag">Pure Veg. Pure Bliss.</p>
+    <div class="socials">
+      <a href="#" class="soc" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 01-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 017.8 2zm-.2 2A3.6 3.6 0 004 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 003.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 110 2.5 1.25 1.25 0 010-2.5zM12 7a5 5 0 110 10 5 5 0 010-10zm0 2a3 3 0 100 6 3 3 0 000-6z"/></svg></a>
+      <a href="#" class="soc" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg></a>
+      <a href="#" class="soc" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+    </div>
+    <div class="footer-line"></div>
+    <p class="footer-credit">Website crafted with care for Raj Bakers &amp; Confectioner</p>
+  </footer>
+
+  <!-- DETAIL MODAL -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose" aria-label="Close modal">&times;</button>
+      <div class="modal-body">
+        <div class="modal-img-wrap">
+          <img src="" id="modalImg" alt="Food detail" />
+        </div>
+        <div class="modal-content">
+          <span class="modal-badge">Pure Vegetarian</span>
+          <h3 class="modal-title" id="modalTitle">Food Name</h3>
+          <div class="modal-price" id="modalPrice">₹00</div>
+          <p class="modal-desc" id="modalDesc">Detailed description...</p>
+          <div class="modal-meta">
+            <span class="meta-tag">
+              <svg viewBox="0 0 24 24" width="16" height="16"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" fill="#D4A44C"/></svg>
+              100% Eggless
+            </span>
+            <span class="meta-tag">
+              <svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" fill="#D4A44C"/></svg>
+              Freshly Baked
+            </span>
+          </div>
+          <div class="modal-order-hint">Available for pickup &amp; delivery. Call us to order!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/splitting/dist/splitting.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+
+  <script>
+    /* ═══════ SAFETY INITIALIZATION & CDN FALLBACK ═══════ */
+    const isGsapLoaded = (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined');
+    if (isGsapLoaded) {
+      document.body.classList.remove('no-gsap');
+      gsap.registerPlugin(ScrollTrigger);
+    } else {
+      console.warn("GSAP or ScrollTrigger failed to load. Animations running in CSS fallback mode.");
+    }
+
+    if (typeof Splitting !== 'undefined') {
+      Splitting();
+    } else {
+      console.warn("Splitting library failed to load. Text character animations disabled.");
+    }
+
+    /* ═══════ THREE.JS HERO PARTICLES ═══════ */
+    if (typeof THREE !== 'undefined') {
+      (function() {
+        const box = document.getElementById('hero-canvas');
+        if (!box) return;
+        const scene = new THREE.Scene();
+        const cam = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const ren = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        ren.setSize(window.innerWidth, window.innerHeight);
+        ren.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        ren.setClearColor(0x000000, 0);
+        box.appendChild(ren.domElement);
+
+        function mkTex(type) {
+          const c = document.createElement('canvas'); c.width = c.height = 64;
+          const x = c.getContext('2d');
+          if (type === 'dot') {
+            const g = x.createRadialGradient(32,32,0,32,32,32);
+            g.addColorStop(0,'rgba(232,195,106,1)');
+            g.addColorStop(0.3,'rgba(212,164,76,0.7)');
+            g.addColorStop(0.7,'rgba(212,164,76,0.2)');
+            g.addColorStop(1,'rgba(212,164,76,0)');
+            x.fillStyle = g; x.fillRect(0,0,64,64);
+          } else {
+            x.translate(32,32);
+            const g = x.createRadialGradient(0,0,0,0,0,30);
+            g.addColorStop(0,'rgba(255,250,220,1)');
+            g.addColorStop(0.4,'rgba(232,195,106,0.5)');
+            g.addColorStop(1,'rgba(212,164,76,0)');
+            x.fillStyle = g;
+            for (let i=0; i<4; i++) { x.save(); x.rotate(i*Math.PI/4); x.fillRect(-1.5,-28,3,56); x.restore(); }
+          }
+          return new THREE.CanvasTexture(c);
+        }
+
+        const N1=200, N2=40;
+        const g1=new THREE.BufferGeometry(), p1=new Float32Array(N1*3), s1=new Float32Array(N1);
+        for(let i=0;i<N1;i++){p1[i*3]=(Math.random()-.5)*28;p1[i*3+1]=(Math.random()-.5)*22;p1[i*3+2]=(Math.random()-.5)*14-3;s1[i]=Math.random()*.005+.002;}
+        g1.setAttribute('position',new THREE.BufferAttribute(p1,3));
+        const dots=new THREE.Points(g1,new THREE.PointsMaterial({map:mkTex('dot'),size:.13,transparent:true,opacity:.55,blending:THREE.AdditiveBlending,depthWrite:false,sizeAttenuation:true}));
+        scene.add(dots);
+
+        const g2=new THREE.BufferGeometry(), p2=new Float32Array(N2*3), s2=new Float32Array(N2);
+        for(let i=0;i<N2;i++){p2[i*3]=(Math.random()-.5)*32;p2[i*3+1]=(Math.random()-.5)*22;p2[i*3+2]=(Math.random()-.5)*12-4;s2[i]=Math.random()*.003+.001;}
+        g2.setAttribute('position',new THREE.BufferAttribute(p2,3));
+        const stars=new THREE.Points(g2,new THREE.PointsMaterial({map:mkTex('star'),size:.22,transparent:true,opacity:.4,blending:THREE.AdditiveBlending,depthWrite:false,sizeAttenuation:true}));
+        scene.add(stars);
+        cam.position.z=8;
+        let t=0;
+        (function loop(){requestAnimationFrame(loop);t+=.007;
+          const a=dots.geometry.attributes.position.array;
+          for(let i=0;i<N1;i++){a[i*3+1]+=s1[i];a[i*3]+=Math.sin(t+i)*.0008;if(a[i*3+1]>12)a[i*3+1]=-12;}
+          dots.geometry.attributes.position.needsUpdate=true;
+          const b=stars.geometry.attributes.position.array;
+          for(let i=0;i<N2;i++){b[i*3+1]+=s2[i];b[i*3]+=Math.cos(t*.5+i*.7)*.0015;if(b[i*3+1]>12)b[i*3+1]=-12;}
+          stars.geometry.attributes.position.needsUpdate=true;
+          dots.rotation.y=Math.sin(t*.08)*.04; stars.rotation.y=Math.cos(t*.06)*.025;
+          ren.render(scene,cam);
+        })();
+        window.addEventListener('resize',()=>{cam.aspect=window.innerWidth/window.innerHeight;cam.updateProjectionMatrix();ren.setSize(window.innerWidth,window.innerHeight);});
+      })();
+    }
+
+    /* ═══════ HERO TIMELINE & ANIMATIONS ═══════ */
+    if (isGsapLoaded) {
+      const hTL = gsap.timeline({ delay: 0.4 });
+      hTL.to('#heroEyebrow', { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out' });
+
+      const hChars = document.querySelectorAll('.cake-title .char');
+      if (hChars.length > 0) {
+        hTL.to(hChars, { y: 0, opacity: 1, duration: 0.7, ease: 'bounce.out', stagger: 0.06 }, '-=0.3');
+      } else {
+        hTL.to('.cake-title', { opacity: 1, duration: 0.7, ease: 'power2.out' }, '-=0.3');
+      }
+
+      // Frosting drips reveal
+      hTL.to('#frostingDrips', { opacity: 1, duration: 0.5, ease: 'power2.out' }, '-=0.2');
+
+      // Cake pedestal
+      hTL.to('#cakePedestal', { opacity: 1, duration: 0.6, ease: 'power2.out' }, '-=0.3');
+
+      // Ampersand
+      hTL.to('#heroAmp', { opacity: 1, duration: 0.6, ease: 'power2.out' }, '-=0.2');
+
+      // Typewriter effect
+      const tagEl = document.getElementById('heroTag');
+      const tagTxt = 'Pure Veg. Pure Bliss.';
+      let ci = 0;
+      hTL.add(() => {
+        if (!tagEl) return;
+        tagEl.innerHTML = '<span class="cursor"></span>';
+        (function type() {
+          if (ci < tagTxt.length) {
+            tagEl.innerHTML = tagTxt.substring(0, ++ci) + '<span class="cursor"></span>';
+            setTimeout(type, 65 + Math.random() * 35);
+          } else {
+            setTimeout(() => { const c = tagEl.querySelector('.cursor'); if(c) gsap.to(c, {opacity:0, duration:0.4, delay:2}); }, 1500);
+          }
+        })();
+      }, '-=0.1');
+
+      // Cake illustration floats
+      gsap.set('#heroCake', { xPercent: -50, scale: 0 });
+      gsap.set('#scrollCue', { xPercent: -50 });
+      hTL.to('#heroCake', { opacity: 1, scale: 1, duration: 0.8, ease: 'back.out(1.5)' }, '+=0.3');
+      gsap.to('#heroCake', { y: -12, duration: 2.2, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 2.5 });
+      gsap.to('#heroCake svg', { scale: 1.04, duration: 1.8, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 2.5, transformOrigin: 'center bottom' });
+
+      // Scroll cue
+      hTL.to('#scrollCue', { opacity: 1, duration: 0.5 }, '+=0.3');
+      gsap.to('.chevron', { y: 8, duration: 0.7, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+
+      // Frosting drip micro-animations
+      gsap.to('#frostingDrips svg path', {
+        y: 2, duration: 2.5, ease: 'sine.inOut', yoyo: true, repeat: -1, stagger: 0.15
+      });
+
+      /* ═══════ NAV BACKGROUND TRIGGER ═══════ */
+      ScrollTrigger.create({
+        trigger: '.hero', start: 'bottom top+=100',
+        onEnter: () => {
+          document.getElementById('nav').classList.add('solid');
+          document.getElementById('categoryNav').style.top = '70px';
+        },
+        onLeaveBack: () => {
+          document.getElementById('nav').classList.remove('solid');
+          document.getElementById('categoryNav').style.top = '0';
+        }
+      });
+
+      /* ═══════ SECTION HEADERS ANIMATION ═══════ */
+      document.querySelectorAll('.sec-header').forEach(hdr => {
+        // Exclude menu sections because they are animated in the unified zigzag timeline
+        if (hdr.closest('.menu-split-layout')) return;
+        
+        const chars = hdr.querySelectorAll('.sec-title .char');
+        const label = hdr.querySelector('.sec-label');
+        const sub = hdr.querySelector('.sec-subtitle');
+        const line = hdr.querySelector('.sec-line');
+        const tl = gsap.timeline({ scrollTrigger: { trigger: hdr, start: 'top 85%', toggleActions: 'play none none none' }});
+        if (label) tl.to(label, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, 0);
+        if (chars.length) {
+          tl.to(chars, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out', stagger: 0.025 }, 0.1);
+        } else {
+          const tEl = hdr.querySelector('.sec-title');
+          if (tEl) tl.to(tEl, { opacity: 1, duration: 0.5, ease: 'power2.out' }, 0.1);
+        }
+        if (sub) tl.to(sub, { opacity: 0.65, y: 0, duration: 0.5, ease: 'power2.out' }, 0.3);
+        if (line) tl.to(line, { opacity: 1, scaleX: 1, duration: 0.7, ease: 'power2.out' }, 0.35);
+      });
+
+      /* ═══════ SECTIONS SCROLL ENTRANCES (ZIGZAG MEET-IN-THE-MIDDLE) ═══════ */
+      document.querySelectorAll('.menu-split-layout').forEach(layout => {
+        const ill = layout.querySelector('.illustration-box, .wok-wrap');
+        const list = layout.querySelector('.menu-left-col');
+        if (!ill || !list) return;
+        
+        const isReverse = layout.classList.contains('reverse');
+        const illStartX = isReverse ? -250 : 250;
+        const listStartX = isReverse ? 250 : -250;
+        
+        const sectionTL = gsap.timeline({
+          scrollTrigger: {
+            trigger: layout,
+            start: 'top 82%',
+            toggleActions: 'play none none none'
+          }
+        });
+        
+        sectionTL.fromTo(list, 
+          { opacity: 0, x: listStartX },
+          { opacity: 1, x: 0, duration: 1.0, ease: 'power3.out' },
+          0
+        );
+        
+        sectionTL.fromTo(ill, 
+          { opacity: 0, x: illStartX },
+          { opacity: 1, x: 0, duration: 1.0, ease: 'power3.out' },
+          0
+        );
+        
+        // Header items inside the container
+        const chars = list.querySelectorAll('.sec-title .char');
+        const label = list.querySelector('.sec-label');
+        const sub = list.querySelector('.sec-subtitle');
+        const line = list.querySelector('.sec-line');
+        
+        if (label) sectionTL.fromTo(label, { opacity: 0, y: 15 }, { opacity: 1, y: 0, duration: 0.4 }, 0.15);
+        if (chars.length) {
+          sectionTL.to(chars, { opacity: 1, y: 0, duration: 0.4, stagger: 0.02 }, 0.2);
+        } else {
+          const tEl = list.querySelector('.sec-title');
+          if (tEl) sectionTL.fromTo(tEl, { opacity: 0, y: 15 }, { opacity: 1, y: 0, duration: 0.4 }, 0.2);
+        }
+        if (sub) sectionTL.fromTo(sub, { opacity: 0, y: 15 }, { opacity: 0.65, y: 0, duration: 0.4 }, 0.35);
+        if (line) sectionTL.to(line, { opacity: 1, scaleX: 1, duration: 0.5 }, 0.4);
+        
+        // Cards stagger
+        const cards = list.querySelectorAll('.showcase-card');
+        if (cards.length > 0) {
+          sectionTL.fromTo(cards,
+            { opacity: 0, y: 25 },
+            { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out', stagger: 0.06 },
+            0.3
+          );
+        }
+      });
+
+      /* ═══════ ILLUSTRATIONS FLOATING LOOP ANIMATIONS ═══════ */
+      // Pastries (Cake Slice)
+      gsap.to('#pastryIllustration svg', { y: -15, rotation: 2, duration: 2.5, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+      gsap.to('#pastryIllustration .cherry-stem', { rotation: 8, transformOrigin: 'bottom center', duration: 1.2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+
+      // Cakes (2-Tier Candle Cake)
+      gsap.to('#cakeIllustration svg', { y: -12, rotation: -1.5, duration: 2.8, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+      gsap.to('#cakeFlame', { scaleY: 1.25, scaleX: 1.15, transformOrigin: 'bottom center', duration: 0.12, yoyo: true, repeat: -1, ease: 'steps(3)' });
+
+      // Puddings (Caramel Custard)
+      gsap.to('#puddingIllustration svg', { y: -14, duration: 2.4, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+      const jTL = gsap.timeline({ repeat: -1, repeatDelay: 1.2 });
+      jTL.to('#puddingBody', { scaleX: 1.06, scaleY: 0.94, transformOrigin: 'bottom center', duration: 0.15, ease: 'power1.out' })
+         .to('#puddingBody', { scaleX: 0.95, scaleY: 1.05, transformOrigin: 'bottom center', duration: 0.15, ease: 'power1.inOut' })
+         .to('#puddingBody', { scaleX: 1.02, scaleY: 0.98, transformOrigin: 'bottom center', duration: 0.1, ease: 'power1.inOut' })
+         .to('#puddingBody', { scaleX: 1, scaleY: 1, transformOrigin: 'bottom center', duration: 0.1 });
+
+      // Cream Rolls & Donuts
+      gsap.to('#donutsIllustration svg', { y: -10, rotation: -1.5, duration: 2.7, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+      gsap.to('#illustrationDonut', { rotation: 360, duration: 25, ease: 'none', repeat: -1, transformOrigin: '50% 50%' });
+      gsap.to('#illustrationCreamRoll', { y: -8, rotation: -3, duration: 2.4, ease: 'sine.inOut', yoyo: true, repeat: -1, transformOrigin: '50% 50%' });
+
+      // Breads & Buns (Lifting front slice & bouncing bun)
+      gsap.to('#breadsIllustration svg', { y: -10, rotation: 1.5, duration: 2.9, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+      gsap.to('#frontSlice', { y: -8, x: -3, duration: 2.0, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+      gsap.to('#pavBun', { scaleY: 1.05, scaleX: 1.02, transformOrigin: 'bottom center', duration: 1.5, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 0.3 });
+
+      // Chinese Wok - Dynamic Stir-Fry Toss Animation
+      const wok = document.getElementById('wokSvg');
+      if (wok) {
+        // Tilt, lift, and wobble the wok to simulate tossing noodles
+        gsap.to(wok, { 
+          y: -10, 
+          rotation: -3, 
+          duration: 0.8, 
+          ease: 'power1.inOut', 
+          yoyo: true, 
+          repeat: -1, 
+          transformOrigin: 'center bottom' 
+        });
+      }
+      // Make noodles fly up and rotate as they toss in the air!
+      document.querySelectorAll('.noodle').forEach((n, i) => {
+        gsap.to(n, { 
+          y: -18 - i * 3, 
+          rotation: i % 2 === 0 ? 8 : -8, 
+          scaleX: 1.05, 
+          duration: 0.8, 
+          ease: 'power1.out', 
+          yoyo: true, 
+          repeat: -1, 
+          delay: i * 0.08 
+        });
+      });
+      // Bouncing veggie toppings
+      gsap.to('#wokSvg circle', { 
+        y: -22, 
+        x: 'random(-6, 6)', 
+        duration: 0.75, 
+        ease: 'power1.out', 
+        yoyo: true, 
+        repeat: -1, 
+        stagger: 0.04 
+      });
+
+      // Quick Bites (Fries jumping & burger wobble)
+      gsap.to('#quickIllustration svg', { y: -12, rotation: 1, duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+      gsap.to('#frenchFries rect', { y: -8, stagger: 0.05, duration: 0.5, ease: 'power1.inOut', yoyo: true, repeat: -1 });
+      gsap.to('#burgerBite', { y: -6, rotation: 2, transformOrigin: 'center bottom', duration: 2.0, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 0.2 });
+
+
+      /* ═══════ WHY US PILLARS ═══════ */
+      document.querySelectorAll('.pillar').forEach((p, i) => {
+        gsap.to(p, { opacity: 1, scale: 1, rotation: 0, duration: .65, ease: 'back.out(1.3)',
+          scrollTrigger: { trigger: p, start: 'top 90%', toggleActions: 'play none none none' }
+        });
+      });
+
+      /* ═══════ VISIT SECTION ANIMATIONS ═══════ */
+      gsap.fromTo('#visitPin', { opacity:0, scale:0, rotation:-15 },
+        { opacity:1, scale:1, rotation:0, duration:.6, ease:'back.out(1.5)',
+          scrollTrigger:{trigger:'.visit',start:'top 72%',toggleActions:'play none none none'}});
+      gsap.fromTo('.visit-addr', {opacity:0,y:25},{opacity:1,y:0,duration:.6,delay:.15,ease:'power2.out',
+        scrollTrigger:{trigger:'.visit',start:'top 72%',toggleActions:'play none none none'}});
+      gsap.fromTo('.btn-dir', {opacity:0,y:15,scale:.92},{opacity:1,y:0,scale:1,duration:.6,delay:.3,ease:'back.out(1.3)',
+        scrollTrigger:{trigger:'.visit',start:'top 72%',toggleActions:'play none none none'}});
+      gsap.to('.btn-dir', { boxShadow:'0 8px 40px rgba(212,164,76,0.45)', duration:1.5, ease:'sine.inOut', yoyo:true, repeat:-1 });
+
+      /* ═══════ BACKGROUND PATTERN PARALLAX ═══════ */
+      document.querySelectorAll('.section').forEach(s => {
+        gsap.fromTo(s, { backgroundPosition:'50% 0px, 0% 0%' }, {
+          backgroundPosition:'50% 100px, 0% 0%', ease:'none',
+          scrollTrigger:{trigger:s,start:'top bottom',end:'bottom top',scrub:1}
+        });
+      });
+
+      /* ═══════ CATEGORY NAV ACTIVE STATE LINKER ═══════ */
+      const catLinks = document.querySelectorAll('.cat-link');
+      const sections = ['#pastries', '#cakes', '#puddings', '#donuts', '#breads', '#chinese', '#quick'];
+      
+      sections.forEach(id => {
+        const el = document.querySelector(id);
+        if (!el) return;
+        ScrollTrigger.create({
+          trigger: el,
+          start: 'top center+=120',
+          end: 'bottom center+=120',
+          onToggle: self => {
+            if (self.isActive) {
+              catLinks.forEach(link => {
+                if (link.getAttribute('href') === id) {
+                  link.classList.add('active');
+                  const inner = document.querySelector('.category-nav-inner');
+                  if (inner) {
+                    const left = link.offsetLeft - inner.offsetWidth / 2 + link.offsetWidth / 2;
+                    inner.scrollTo({ left, behavior: 'smooth' });
+                  }
+                } else {
+                  link.classList.remove('active');
+                }
+              });
+            }
+          }
+        });
+      });
+    }
+
+    /* ═══════ MOBILE DRAWER MENU ═══════ */
+    const burger = document.getElementById('burger'), drawer = document.getElementById('drawer');
+    if (burger && drawer) {
+      burger.addEventListener('click', () => {
+        burger.classList.toggle('open'); drawer.classList.toggle('open');
+        document.body.style.overflow = drawer.classList.contains('open') ? 'hidden' : '';
+      });
+      document.querySelectorAll('.dlink').forEach(a => a.addEventListener('click', () => {
+        burger.classList.remove('open'); drawer.classList.remove('open');
+        document.body.style.overflow = '';
+      }));
+    }
+
+    /* ═══════ LIVE PASTRIES SPRINKLES FALL ═══════ */
+    (function() {
+      const sec = document.querySelector('.pastries');
+      if (!sec) return;
+      const cols = ['#C7393E','#D4A44C','#4CAF50','#C2577A','#7E5BAE','#E88A3A','#4A90D9','#E8C36A'];
+      for (let i = 0; i < 20; i++) {
+        const s = document.createElement('div');
+        s.classList.add('sprinkle');
+        s.style.left = Math.random()*100+'%';
+        s.style.backgroundColor = cols[Math.floor(Math.random()*cols.length)];
+        s.style.width = (Math.random()*2.5+2.5)+'px';
+        s.style.height = (Math.random()*9+7)+'px';
+        s.style.transform = 'rotate('+Math.random()*360+'deg)';
+        sec.appendChild(s);
+        if (isGsapLoaded) {
+          gsap.to(s, {
+            y: sec.offsetHeight+30, opacity: 0.5, rotation: '+='+Math.random()*360,
+            duration: Math.random()*7+7, delay: Math.random()*9, ease: 'none', repeat: -1,
+            onRepeat() { gsap.set(s, { y: -15, x: Math.random()*40-20, opacity: 0 }); }
+          });
+          gsap.to(s, { opacity: 0.25+Math.random()*0.2, duration: 1, delay: Math.random()*9, ease: 'power2.in' });
+        } else {
+          s.style.opacity = '0.3';
+          s.style.top = '10%';
+        }
+      }
+    })();
+
+    /* ═══════ CHINESE SECTION DYNAMIC STEAM & LANTERNS ═══════ */
+    (function() {
+      const wrap = document.getElementById('wokWrap');
+      if (wrap) {
+        for (let i=0; i<8; i++) {
+          const s = document.createElement('div');
+          s.classList.add('steam');
+          s.style.left = (38+Math.random()*24)+'%';
+          s.style.width = s.style.height = (Math.random()*7+4)+'px';
+          wrap.appendChild(s);
+          if (isGsapLoaded) {
+            gsap.set(s, { opacity: .1+Math.random()*.08 });
+            gsap.to(s, {
+              y: -(70+Math.random()*90), x: (Math.random()-.5)*50,
+              opacity: 0, scale: 2.5+Math.random(),
+              duration: 2.5+Math.random()*2, delay: Math.random()*3, ease: 'power1.out', repeat: -1, repeatDelay: Math.random()*1.5,
+              onRepeat() { gsap.set(s, { opacity: .12+Math.random()*.1, scale: 1, x: (Math.random()-.5)*15, y: 0 }); }
+            });
+          } else {
+            s.style.opacity = '0.15';
+            s.style.bottom = '60%';
+          }
+        }
+      }
+      // Note: Lanterns removed to keep clean layout
+    })();
+
+    /* ═══════ SMOOTH ANCHOR LINK SCROLLING ═══════ */
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', function(e) {
+        const h = this.getAttribute('href'); if (h === '#') return;
+        e.preventDefault();
+        const t = document.querySelector(h);
+        if (t) {
+          const targetY = t.getBoundingClientRect().top + window.pageYOffset - (h === '#pastries' || h.startsWith('#menu') || t.classList.contains('section') ? 115 : 70);
+          window.scrollTo({ top: targetY, behavior: 'smooth' });
+        }
+      });
+    });
+
+    /* ═══════ FOOD DETAIL MODAL CONTROLLER ═══════ */
+    (function() {
+      const modal = document.getElementById('detailModal');
+      const modalImg = document.getElementById('modalImg');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalPrice = document.getElementById('modalPrice');
+      const modalDesc = document.getElementById('modalDesc');
+      const closeBtn = document.getElementById('modalClose');
+
+      if (!modal || !closeBtn) return;
+
+      // Helper function to return beautiful custom descriptions
+      function getDescription(name) {
+        const descMap = {
+          'pineapple pastry': 'Savor a slice of tropical paradise! Light, fluffy vanilla sponge layers filled with juicy pineapple chunks, layered with fresh whipped cream, and finished with glazed cherries.',
+          'jam roll': 'A nostalgic tea-time classic. Soft, rolled sponge cake coated in sweet, vibrant mixed fruit jam and dusted with fine powdered sugar.',
+          'swiss roll': 'Delicate, fluffy chocolate or vanilla sponge rolled with rich, fresh whipped cream filling for a melt-in-your-mouth texture.',
+          'blackforest pastry': 'An iconic German treat. Rich layers of dark chocolate sponge infused with sweet cherries, topped with fresh whipped cream and generous chocolate flakes.',
+          'butterscotch pastry': 'Rich vanilla sponge layered with caramelized butterscotch cream, crunchy praline chips, and sweet butterscotch syrup.',
+          'oreo pastry': 'For cookies & cream lovers. Fluffy chocolate sponge layers sandwiched with crushed Oreo biscuit pieces and creamy vanilla frosting.',
+          'choc-chip pastry': 'Decadent chocolate pastry packed with pockets of dark chocolate chips, smothered in smooth, velvety chocolate ganache.',
+          'choco light': 'A lighter, airy chocolate sponge frosted with smooth cocoa-infused whipped cream for a subtle, elegant sweetness.',
+          'kit-kat pastry': 'Luxurious chocolate sponge layered with creamy frosting and topped with crunchy, crushed Kit-Kat wafer pieces.',
+          'truffle pastry': 'Pure chocolate indulgence. Dense, moist chocolate sponge layers smothered in rich, dark chocolate truffle glaze.',
+          'rainbow pastry': 'A colorful celebration slice! Vibrant multi-colored sponge layers frosted with sweet vanilla cream.',
+          'rasmalai pastry': 'An exquisite fusion dessert. Soft cardamom-infused sponge soaked in sweet saffron milk (ras), layered with pistachio cream.',
+          'fresh fruit pastry': 'Light, airy sponge cake loaded with a colorful medley of fresh, seasonal sliced fruits and creamy custard filling.',
+          'blueberry pastry': 'Delightfully tangy and sweet. Vanilla sponge layered with delicious wild blueberry compote and creamy whipped frosting.',
+          'red velvet pastry': 'Stunning crimson cocoa sponge layers filled and frosted with rich, creamy cheese frosting and crumbs.',
+          'walnut brownie': 'Rich, fudgy, and dense chocolate brownie packed with crunchy premium walnut chunks. Perfect when warmed!',
+          'choco lava pastry': 'A delicious individual cake with a warm, liquid chocolate lava center that flows out beautifully upon your first bite.',
+          'pineapple cake': 'Our best-selling celebration cake. Fluffy sponge layers loaded with fresh pineapples, whipped cream, and a beautiful glazed presentation.',
+          'butterscotch cake': 'A beautiful celebration cake featuring rich butterscotch sponge, praline crunchies, and butterscotch drip glaze.',
+          'black forest cake': 'A classic celebration cake layered with chocolate sponge, sweet cherries, and covered in fresh whipped cream and dark chocolate curls.',
+          'chocolate fudge cake': 'Decadent, rich chocolate cake coated in smooth chocolate fudge icing. A chocolate lover\'s absolute dream.',
+          'truffle cake': 'A rich, dense dark chocolate cake coated in a smooth chocolate ganache glaze. Sophisticated and intense.',
+          'oreo cake': 'A beautiful birthday cake layers frosted with sweet cookies & cream frosting and decorated with whole Oreo biscuits.',
+          'red velvet cake': 'A striking crimson celebration cake with cocoa notes, layered with creamy cream-cheese style frosting.',
+          'kit-kat cake': 'A luxurious cake surrounded by a fence of crunchy Kit-Kat bars and filled with M&Ms/chocolate curls.',
+          'fresh fruit cake': 'A grand celebration cake decorated with a stunning crown of fresh kiwi, apples, grapes, cherries, and seasonal fruits.',
+          'pineapple pudding': 'A silky, smooth chilled pudding cup infused with tropical pineapple juice and fresh pineapple pieces.',
+          'chocolate pudding': 'Rich, velvety chocolate custard pudding made with premium dark cocoa, served chilled.',
+          'oreo pudding': 'Chilled creamy vanilla pudding layered with crunchy crushed Oreo cookie crumbs in a cup.',
+          'kit-kat pudding': 'Velvety smooth vanilla and chocolate pudding layered with crushed Kit-Kat wafers.',
+          'red velvet pudding': 'Chilled cream pudding layered with vibrant red velvet cake crumbs and sweet cheese cream.',
+          'brownie pudding': 'A double dessert cup featuring chilled chocolate pudding layered with rich, fudgy brownie chunks.',
+          'fruit pudding': 'A refreshing, creamy vanilla custard pudding cup topped with fresh seasonal mixed fruit toppings.',
+          'chocolate cream roll': 'A crunchy puff pastry horn filled with rich chocolate whipped cream.',
+          'milky donut': 'Soft, fluffy ring donut dipped in a sweet white chocolate glaze.',
+          'chocolate donut': 'Freshly baked ring donut dipped in rich dark chocolate glaze and topped with sprinkles.',
+          'éclair': 'An oblong choux pastry filled with fresh cream and topped with glossy chocolate icing.',
+          'sweet bun': 'A classic, soft, and slightly sweet dinner roll, baked to a golden brown. Great with butter or jam.',
+          'kulcha (4 pcs)': 'Soft, fluffy flatbreads prepared in a traditional style, perfect to pair with spicy chole.',
+          'masala kulcha': 'Delicious flatbread stuffed with a savory mixture of mashed potatoes, coriander, and spices.',
+          'onion kulcha': 'Fluffy Indian flatbread stuffed with finely chopped onions, green chillies, and chat masala.',
+          'pav bun': 'Soft, spongy yeast-risen buns, roasted with butter. Essential for Mumbai-style pav bhaji.',
+          'burger bun': 'Fluffy, golden-brown sesame seed buns, ready for your favorite vegetarian burger patties.',
+          'pizza base 6"': 'Pre-baked 6-inch thin crust pizza base, ready for your favorite pizza sauce, toppings, and cheese.',
+          'pizza base 8"': 'Pre-baked 8-inch thin crust pizza base, ready to bake a delicious home-style pizza.',
+          'thin crust pizza base 6"': 'Crispy, extra-thin 6-inch pre-baked base for a crunchy Italian-style pizza.',
+          'thin crust pizza base 8"': 'Extra-thin 8-inch pre-baked base for a premium crispy thin-crust pizza.',
+          'hot dog bun': 'Soft, oblong bread buns, ideal for vegetarian hot dogs or filling with potato masala.',
+          'garlic bread': 'Artisan bread slices brushed with rich garlic butter and fresh herbs, toasted to a perfect crisp.',
+          'garlic loaf': 'A whole baked bread loaf infused with aromatic garlic cloves and herbs, perfect for slicing.',
+          'atta oats bread': 'Healthy, high-fiber loaf made with whole wheat flour (atta) and rolled oats. Nutritious and hearty.',
+          'multi-grain bread': 'Wholesome sandwich loaf packed with a healthy blend of seeds and grains like flax, sesame, and millet.',
+          'chilli potato': 'Crispy fried potato fingers tossed in a sweet, spicy, and tangy Indo-Chinese chilli sauce.',
+          'honey chilli potato': 'Crispy potato wedges glazed in a sweet honey and fiery chilli sauce, sprinkled with toasted sesame seeds.',
+          'chilli paneer': 'Soft cottage cheese (paneer) cubes tossed with colorful bell peppers, onions, and spicy soy-chilli glaze.',
+          'manchurian': 'Delicious vegetable balls tossed in a savory, tangy, and slightly sweet Manchurian gravy.',
+          'french fries': 'Classic golden potato fries, crispy on the outside and soft on the inside, salted to perfection.',
+          'masala fries': 'Crispy golden fries tossed in a spicy, flavorful blend of Indian chat masala and red chilli powder.',
+          'peri-peri fries': 'Golden fries tossed in hot, zesty African peri-peri spice seasoning for a fiery kick.',
+          'cheesy fries baked': 'Crispy fries smothered in warm cheese sauce and baked to perfection with a cheese melt.',
+          'nachos corn chat': 'Crispy tortilla chips topped with sweet corn, chopped onions, tomatoes, coriander, and zesty spices.',
+          'baked nachos': 'Crunchy tortilla chips loaded with melting cheese, salsa, jalapenos, and baked until gooey.'
+        };
+
+        const key = name.toLowerCase().trim();
+        return descMap[key] || `Freshly prepared daily with the finest ingredients. 100% vegetarian, eggless, and baked fresh in Tagore Garden, New Delhi. Pure veg, pure bliss!`;
+      }
+
+      // Open Modal
+      document.querySelectorAll('.showcase-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const imgEl = card.querySelector('.sc-img');
+          const nameEl = card.querySelector('.sc-name');
+          const priceEl = card.querySelector('.sc-price');
+
+          if (!nameEl || !priceEl) return;
+
+           const name = nameEl.textContent;
+          const price = priceEl.textContent;
+          let imgSrc = imgEl ? imgEl.src : '';
+
+          // Convert low-res thumbnail URL (w=100&h=100) to high-res HD version (w=800&h=800) for the modal
+          if (imgSrc.includes('unsplash.com')) {
+            imgSrc = imgSrc.replace(/w=\d+/, 'w=800').replace(/h=\d+/, 'h=800');
+          }
+
+          // Populate modal fields
+          modalImg.src = imgSrc;
+          modalImg.alt = name;
+          modalTitle.textContent = name;
+          modalPrice.textContent = price;
+          modalDesc.textContent = getDescription(name);
+
+          if (isGsapLoaded) {
+            // Pre-emptively reset inline states before display: flex is activated to prevent flashes
+            gsap.set(modal, { opacity: 0 });
+            gsap.set('.modal-card', { scale: 0.88, y: 30, opacity: 0 });
+            gsap.set('.modal-img-wrap img', { scale: 1.25, opacity: 0 });
+            gsap.set('.modal-badge', { y: 15, opacity: 0 });
+            gsap.set('.modal-title', { y: 20, opacity: 0 });
+            gsap.set('.modal-price', { y: 15, opacity: 0 });
+            gsap.set('.modal-desc', { y: 20, opacity: 0 });
+            gsap.set('.modal-meta', { y: 15, opacity: 0 });
+            gsap.set('.modal-order-hint', { y: 10, opacity: 0 });
+          }
+
+          // Open Modal (activates display: flex in CSS stylesheet)
+          modal.classList.add('open');
+          document.body.style.overflow = 'hidden';
+
+          if (isGsapLoaded) {
+            const mTL = gsap.timeline();
+            mTL.to(modal, { opacity: 1, duration: 0.35, ease: 'power2.out' })
+               .to('.modal-card', 
+                 { scale: 1, y: 0, opacity: 1, duration: 0.5, ease: 'power3.out' },
+                 '-=0.2'
+               );
+
+            // Animate image reveal with slide/zoom
+            mTL.to('.modal-img-wrap img', { scale: 1.0, opacity: 1, duration: 0.65, ease: 'power2.out' }, '-=0.35');
+            
+            // Stagger modal content text items
+            mTL.to([
+              '.modal-badge',
+              '.modal-title',
+              '.modal-price',
+              '.modal-desc',
+              '.modal-meta',
+              '.modal-order-hint'
+            ], {
+              y: 0,
+              opacity: 1,
+              duration: 0.45,
+              stagger: 0.06,
+              ease: 'power2.out'
+            }, '-=0.45');
+          }
+        });
+      });
+
+      // Close Modal Function
+      function closeModal() {
+        if (isGsapLoaded) {
+          gsap.to('.modal-card', { scale: 0.88, y: 20, opacity: 0, duration: 0.3, ease: 'power2.in' });
+          gsap.to('.modal-backdrop', { 
+            opacity: 0, 
+            duration: 0.3, 
+            ease: 'power2.in',
+            onComplete: () => {
+              modal.classList.remove('open');
+              document.body.style.overflow = '';
+            }
+          });
+        } else {
+          modal.classList.remove('open');
+          document.body.style.overflow = '';
+        }
+      }
+
+      // Close Events
+      closeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        closeModal();
+      });
+
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          closeModal();
+        }
+      });
+
+      // ESC key close support
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('open')) {
+          closeModal();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
